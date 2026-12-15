@@ -34,3 +34,58 @@
 
 - Continue implementing and testing user registration.
 - Continue backend authentication development.
+
+---
+
+## 2026-12-15 — Cartify Backend Development and API Testing
+
+**Project:** Cartify — MERN E-commerce
+
+### Work Completed
+
+1. Configured Express middleware in `index.js`:
+   - `cors()` for cross-origin requests.
+   - `express.json()` for parsing JSON request bodies.
+   - `express.urlencoded({ extended: true })` for parsing URL-encoded form data.
+
+2. Implemented and tested user registration through Postman by registering multiple users.
+
+3. Implemented and tested user login through Postman using email and password.
+
+4. Implemented and tested the user listing API:
+   - Manually changed a user's role to `admin` in MongoDB for testing.
+   - Tested the admin-protected user listing route through Postman.
+
+5. Created authentication middleware to verify JWT tokens.
+
+6. Created admin authorization middleware to restrict admin-only routes.
+
+7. Created Cloudinary configuration file.
+
+8. Resolved a MongoDB Atlas DNS resolution issue:
+   - Investigated Node.js DNS SRV resolution failure.
+   - Tested DNS resolution using Google Public DNS.
+   - Added DNS resolver configuration in `index.js`.
+   - Successfully connected to MongoDB Atlas.
+
+### Concepts Learned
+
+- Express middleware and request processing order.
+- CORS and cross-origin communication.
+- JSON and URL-encoded request body parsing.
+- Testing APIs using Postman.
+- POST and GET HTTP methods.
+- Registration and login API workflows.
+- Password comparison using bcryptjs.
+- JWT verification and authentication.
+- Authentication versus authorization.
+- Admin role-based access control.
+- MongoDB user roles and manual role updates.
+- DNS SRV resolution and MongoDB Atlas connectivity.
+
+### Pending Work
+
+- Complete email credentials configuration and test email delivery.
+- Complete Cloudinary credentials configuration and image upload testing.
+- Test additional authentication and authorization scenarios.
+- Continue backend development.

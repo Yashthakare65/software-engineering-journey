@@ -3,9 +3,13 @@ const router = express.Router();
 const {
   registerUser,
   loginUser,
-  logoutUser,
+  getUsers,
 } = require("../controllers/authController.js");
+const { protect } = require("../middleware/authMiddleware.js");
+const { admin } = require("../middleware/adminMiddleware.js");
 
 router.post("/register", registerUser);
 router.post("/login", loginUser);
-router.post("/user", logoutUser);
+router.get("/users", protect, admin, getUsers);
+
+module.exports = router;
