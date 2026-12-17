@@ -1,10 +1,10 @@
-## Cartify — MERN E-commerce Project
+# Cartify — MERN E-commerce Project
 
-**Status:** Backend Development — Product CRUD Implementation Completed; Product API Testing Pending
+**Status:** Backend Development — Authentication and Product CRUD Implemented and Tested; Order Management in Progress
 
-### Completed Work
+## Completed Work
 
-#### Backend Setup & Database
+### Backend Setup & Database
 
 - [x] Initialized backend using `npm init`.
 - [x] Installed backend dependencies.
@@ -16,29 +16,29 @@
 - [x] Resolved MongoDB Atlas DNS resolution issue.
 - [x] Added Cloudinary and email credentials to the `.env` file.
 
-#### Authentication & Authorization
+### Authentication & Authorization
 
-- [x] Created authentication router.
+- [x] Created authentication routes.
 - [x] Created User model using Mongoose.
-- [x] Started implementing user registration controller.
 - [x] Implemented password hashing using bcryptjs.
 - [x] Created JWT token generation helper.
 - [x] Created email utility using Nodemailer.
+- [x] Implemented user registration controller.
+- [x] Implemented OTP generation and email sending.
 - [x] Implemented user login controller.
 - [x] Implemented user listing controller.
-- [x] Created authentication middleware using JWT.
+- [x] Created JWT authentication middleware.
 - [x] Created admin authorization middleware.
 - [x] Tested user registration through Postman.
 - [x] Tested user login through Postman.
 - [x] Tested admin-protected user listing through Postman using a manually promoted admin account.
-- [x] Tested email sending successfully through Nodemailer.
+- [x] Tested email delivery successfully through Nodemailer.
 
-#### Product Management
+### Product Management
 
 - [x] Created Product Mongoose model.
 - [x] Created product routes for CRUD operations.
 - [x] Mounted product routes in Express using `/api/products`.
-- [x] Mounted order, payment and analytics routes in Express.
 - [x] Implemented `getProducts` controller.
 - [x] Implemented `getProductById` controller.
 - [x] Implemented `createProduct` controller.
@@ -49,46 +49,72 @@
 - [x] Integrated Cloudinary image uploading in product creation.
 - [x] Integrated Cloudinary image replacement in product updates.
 - [x] Used Cloudinary's `secure_url` as the product image URL.
-- [x] Implemented MongoDB product document creation, updating and deletion.
+- [x] Implemented MongoDB product document creation, retrieval, updating and deletion.
+- [x] Tested retrieving all products through Postman.
+- [x] Tested creating a product through Postman.
+- [x] Tested retrieving a product by ID through Postman.
+- [x] Tested updating product details through Postman.
+- [x] Tested deleting a product through Postman.
+- [x] Tested product image uploading through Postman.
+- [x] Verified the uploaded image in Cloudinary.
+- [x] Verified image accessibility using the returned Cloudinary `secure_url` in a browser.
+- [x] Tested updating a product with a replacement image through Postman.
+- [x] Verified the replacement image in Cloudinary.
 
-### Current Status
+### Order Management
 
-- Backend initialization completed.
-- MongoDB Atlas connection established.
+- [x] Created Order Mongoose model.
+- [x] Created order routes for order creation, order listing, user orders and order status updates.
+- [x] Configured authentication and admin middleware on order routes.
+- [x] Implemented the `createOrder` controller.
+- [x] Integrated order confirmation email sending into the order creation controller.
+
+## Current Status
+
+- Backend initialization and MongoDB Atlas connection completed.
 - Registration, login and admin-protected user listing APIs implemented and tested.
-- Product CRUD controller functions implemented.
-- Multer and Cloudinary image upload workflow integrated into product creation and updating.
-- Product API testing through Postman is pending.
+- OTP generation and email sending implemented.
+- All five Product CRUD APIs successfully tested through Postman.
+- Product image uploading tested through Postman and verified in Cloudinary.
+- Cloudinary image URL successfully opened and verified in a browser.
+- Order model, routes and order creation controller implemented.
+- Order API testing is pending.
 
-### Pending Work
+## Pending Work
 
-#### Product API Testing
+### Registration OTP Verification
 
-- [ ] Test retrieving all products.
-- [ ] Test retrieving a product by ID.
-- [ ] Test creating a product through Postman.
-- [ ] Test product creation with image upload.
-- [ ] Test updating product details.
-- [ ] Test updating a product with a replacement image.
-- [ ] Test deleting a product.
-- [ ] Verify product records in MongoDB and uploaded images in Cloudinary.
+- [ ] Verify the OTP entered by the user.
+- [ ] Complete registration only after successful OTP verification.
+- [ ] Handle OTP expiration and invalid OTP attempts.
 
-#### Backend Improvements
+### Order Management
+
+- [ ] Test order creation API.
+- [ ] Test retrieving all orders as an admin.
+- [ ] Test retrieving the authenticated user's orders.
+- [ ] Test updating order status as an admin.
+- [ ] Verify order data and references in MongoDB.
+- [ ] Test order confirmation email delivery through the order creation API.
+
+### Future Backend Improvements
 
 - [ ] Delete temporary uploaded files after Cloudinary upload.
 - [ ] Add product image type and size validation.
 - [ ] Handle Cloudinary upload failures and database save failures.
 - [ ] Store Cloudinary `public_id` and implement image deletion when a product is deleted.
-- [ ] Improve update controller handling of zero values (`||` versus `??`).
+- [ ] Improve update controller handling of zero values.
 - [ ] Improve invalid MongoDB ObjectId error handling.
 - [ ] Test additional authentication and authorization scenarios.
 
-#### Remaining Configuration & Development
+### Remaining Development
 
-- [ ] Test Cloudinary image uploads through product APIs.
-- [ ] Continue implementing remaining backend features.
-- [ ] Continue frontend development after backend milestones.
+- [ ] Complete remaining backend features.
+- [ ] Complete frontend development.
+- [ ] Integrate frontend with backend APIs.
+- [ ] Complete project testing.
+- [ ] Deploy the application.
 
-### Next Step
+## Next Step
 
-**Test all Product CRUD APIs using Postman before moving to the next backend feature.**
+**Continue Order Management development and testing, then proceed with the remaining backend features.**

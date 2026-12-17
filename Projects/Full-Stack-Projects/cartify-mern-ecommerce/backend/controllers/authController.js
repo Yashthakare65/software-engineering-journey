@@ -23,8 +23,18 @@ const registerUser = async (req, res) => {
       const otp = Math.floor(10000 + Math.random() * 900000).toString();
 
       const message = `
-      Welcome to Cartify, ${name}!Thank you for registering with us. We are excited to have you as part of our community. To complete your registration, Please use the following One-Time Password (OTP):
-      Your OTP For Cartify registration is: ${otp}`;
+Hi ${name},
+
+Welcome to Cartify! Thanks for creating an account.
+
+To complete your registration, enter this one-time password (OTP):
+${otp}
+
+If you didn’t create this account, you can ignore this email.
+
+Happy shopping,
+The Cartify Team
+`;
 
       await sendEmail(
         email,

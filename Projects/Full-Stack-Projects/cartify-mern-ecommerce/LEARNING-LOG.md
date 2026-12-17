@@ -30,11 +30,6 @@
 - Nodemailer and sending emails.
 - HTTP response using `res.status().json()`.
 
-### Pending Work
-
-- Continue implementing and testing user registration.
-- Continue backend authentication development.
-
 ---
 
 ## 2026-12-15 — Cartify Backend Development and API Testing
@@ -84,13 +79,6 @@
 - Admin role-based access control.
 - MongoDB user roles and manual role updates.
 - DNS SRV resolution and MongoDB Atlas connectivity.
-
-### Pending Work
-
-- test email delivery.
-- Cloudinary image upload testing.
-- Test additional authentication and authorization scenarios.
-- Continue backend development.
 
 ---
 
@@ -162,18 +150,87 @@
 - Deleting a product removes its MongoDB document but does not delete its Cloudinary image.
 - Cloudinary image cleanup and other code improvements will be considered in a future development phase.
 
-### Pending Work
+---
+
+## 2026-12-17 — Cartify Backend Development: Product API Testing and Order Management
+
+**Project:** Cartify — MERN E-commerce
+
+### Work Completed
+
+1. Successfully tested all five Product CRUD APIs through Postman:
+   - `GET /api/products` — Retrieve all products.
+   - `POST /api/products` — Create a product.
+   - `GET /api/products/:id` — Retrieve a product by ID.
+   - `PUT /api/products/:id` — Update a product.
+   - `DELETE /api/products/:id` — Delete a product.
+
+2. Tested product image uploading through Postman:
+   - Sent a product image using `multipart/form-data`.
+   - Backend received the image through Multer.
+   - Image was uploaded to Cloudinary.
+   - Received the Cloudinary `secure_url` in the API response.
+   - Opened the returned URL in a browser and verified that the image was accessible.
+   - Tested updating a product with a replacement image through Postman.
+   - Verified that the replacement image was successfully uploaded to Cloudinary.
+   - Confirmed that the returned Cloudinary `secure_url` was accessible.
+
+3. Created `Order.js` Mongoose model.
+
+4. Created order routes for:
+   - Creating an order.
+   - Retrieving all orders (admin).
+   - Retrieving the authenticated user's orders.
+   - Updating order status (admin).
+
+5. Configured authentication and admin authorization middleware in order routes.
+
+6. Implemented the `createOrder` controller:
+   - Extracts order information from `req.body`.
+   - Gets the authenticated user's ID from `req.user._id`.
+   - Saves the order in MongoDB.
+   - Sends an order confirmation email using Nodemailer.
+
+7. Reviewed how product IDs are included in order items:
+   - Product IDs are obtained from the product data returned by the backend.
+   - The frontend sends the cart items, including `productId`, quantity and price, to the order creation API.
+   - The order controller receives these items through `req.body`.
+
+### Concepts Learned
+
+- Testing all five Product CRUD APIs through Postman.
+- Sending images through Postman using `multipart/form-data`.
+- How Multer receives uploaded files.
+- Cloudinary image upload workflow.
+- Understanding the Cloudinary `secure_url` returned by the backend.
+- Verifying uploaded images through their Cloudinary URLs in a browser.
+- Order model and its relationship with User and Product models.
+- MongoDB ObjectId references.
+- Mongoose `ref` and `.populate()`.
+- How `populate()` retrieves referenced documents.
+- Difference between authentication and authorization.
+- How `protect` middleware identifies the logged-in user.
+- How `req.user._id` identifies the authenticated user.
+- How frontend cart items are passed to the backend.
+- JavaScript object property shorthand.
+- How order information is saved in MongoDB.
+- Sending an order confirmation email using Nodemailer.
+- JWT token expiration and verification.
+- Access tokens and refresh tokens.
+
+### Important Observations
+
+- All five Product CRUD APIs have been tested successfully through Postman.
+- Product image uploading through Postman has been tested successfully.
+- Cloudinary returned a `secure_url`, and the uploaded image was verified in a browser.
+- The authenticated user's ID is obtained from `req.user._id`.
+- Product IDs are included in the `items` array received from the frontend.
+- The order model connects the user and products through MongoDB ObjectId references.
+- Order API testing is still pending.
 
 ### Pending Work
 
-- Test all five product API operations through Postman.
-- Test product creation with image upload.
-- Test product updating with and without a replacement image.
-- Test product deletion and product-not-found responses.
-- Verify product records in MongoDB and uploaded images in Cloudinary.
-- Test Cloudinary image uploading through the product APIs.
-- Continue backend development.
-
-### Next Session
-
-**Product API Testing using Postman.**
+- Verify OTP entered by the user.
+- Complete registration only after successful OTP verification.
+- Handle OTP expiration and invalid OTP attempts.
+- Continue Order API development and testing.
