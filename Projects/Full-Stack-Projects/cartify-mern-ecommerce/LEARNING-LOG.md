@@ -220,17 +220,77 @@
 
 ### Important Observations
 
-- All five Product CRUD APIs have been tested successfully through Postman.
-- Product image uploading through Postman has been tested successfully.
-- Cloudinary returned a `secure_url`, and the uploaded image was verified in a browser.
+- All five Product CRUD APIs were tested successfully through Postman.
+- Product image uploading and replacement were tested successfully.
+- Cloudinary returned accessible `secure_url` values.
 - The authenticated user's ID is obtained from `req.user._id`.
 - Product IDs are included in the `items` array received from the frontend.
 - The order model connects the user and products through MongoDB ObjectId references.
-- Order API testing is still pending.
+
+---
+
+## 2026-12-18 — Cartify Backend Development: Order API Testing and Razorpay Integration
+
+**Project:** Cartify — MERN E-commerce
+
+### Work Completed
+
+1. Successfully tested all four Order Management APIs through Postman:
+   - `POST /api/orders/` — Create an order.
+   - `GET /api/orders/` — Retrieve all orders as an admin.
+   - `GET /api/orders/myorders` — Retrieve the authenticated user's orders.
+   - `PUT /api/orders/:id/status` — Update order status as an admin.
+
+2. Verified that updating order status is restricted to admin users through authentication and admin authorization middleware.
+
+3. Successfully tested order confirmation email delivery through the order creation API.
+
+4. Created `paymentRoutes.js` and defined two payment endpoints:
+   - `POST /api/payment/order` — Handles payment order creation.
+   - `POST /api/payment/verify` — Handles payment verification.
+
+5. Started implementing the Razorpay order creation controller:
+   - Imported the Razorpay SDK.
+   - Imported Node.js `crypto` module.
+   - Configured the Razorpay instance using API credentials from environment variables.
+   - Prepared payment order options with INR currency.
+   - Converted the amount from rupees to paise by multiplying by 100.
+   - Generated a random receipt identifier using `crypto.randomBytes()`.
+   - Called `instance.orders.create(options)` to create a payment order.
+   - Returned the created payment order details in the API response.
+
+### Concepts Learned
+
+- Testing Order Management APIs through Postman.
+- Difference between user-level and admin-level order operations.
+- How authentication and admin authorization protect order routes.
+- Testing order confirmation email delivery through an API.
+- Difference between a function and a controller function.
+- Payment gateway integration concepts.
+- Razorpay SDK and its purpose.
+- Creating a Razorpay instance using API credentials.
+- Using environment variables for payment gateway credentials.
+- Understanding Razorpay payment order options.
+- Why Razorpay expects payment amounts in the smallest currency unit.
+- Converting rupees into paise using multiplication by 100.
+- Node.js `crypto` module.
+- Generating a random receipt identifier using `crypto.randomBytes()`.
+- Understanding asynchronous Razorpay order creation using `await`.
+
+### Important Observations
+
+- All four Order Management APIs were tested successfully through Postman.
+- Only an admin can update an order's status.
+- Order confirmation email delivery was successfully verified.
+- Payment routes have been defined, but payment verification is not yet implemented.
+- Razorpay order creation controller implementation has been started.
 
 ### Pending Work
 
-- Verify OTP entered by the user.
+- Verify the OTP entered by the user.
 - Complete registration only after successful OTP verification.
 - Handle OTP expiration and invalid OTP attempts.
-- Continue Order API development and testing.
+- Complete Razorpay payment order creation.
+- Implement the Razorpay payment verification controller.
+- Test payment order creation and payment verification.
+- Continue remaining backend development.

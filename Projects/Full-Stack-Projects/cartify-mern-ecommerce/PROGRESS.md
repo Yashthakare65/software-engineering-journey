@@ -1,6 +1,6 @@
 # Cartify — MERN E-commerce Project
 
-**Status:** Backend Development — Authentication and Product CRUD Implemented and Tested; Order Management in Progress
+**Status:** Backend Development — Authentication, Product Management and Order Management Implemented and Tested; Payment Integration in Progress
 
 ## Completed Work
 
@@ -14,7 +14,7 @@
 - [x] Created Express server (`index.js`).
 - [x] Connected backend to MongoDB Atlas.
 - [x] Resolved MongoDB Atlas DNS resolution issue.
-- [x] Added Cloudinary and email credentials to the `.env` file.
+- [x] Added Cloudinary, email and other required credentials to the `.env` file.
 
 ### Authentication & Authorization
 
@@ -68,6 +68,20 @@
 - [x] Configured authentication and admin middleware on order routes.
 - [x] Implemented the `createOrder` controller.
 - [x] Integrated order confirmation email sending into the order creation controller.
+- [x] Tested the order creation API through Postman.
+- [x] Tested retrieving all orders as an admin through Postman.
+- [x] Tested retrieving the authenticated user's orders through Postman.
+- [x] Tested updating order status as an admin through Postman.
+- [x] Verified order confirmation email delivery through the order creation API.
+
+### Payment Integration — Razorpay
+
+- [x] Created `paymentRoutes.js`.
+- [x] Defined the payment order creation route: `POST /api/payment/order`.
+- [x] Defined the payment verification route: `POST /api/payment/verify`.
+- [x] Started implementing the Razorpay order creation controller.
+- [x] Integrated Razorpay SDK initialization in the controller.
+- [x] Prepared payment order options with INR currency, amount conversion and a random receipt ID.
 
 ## Current Status
 
@@ -75,10 +89,12 @@
 - Registration, login and admin-protected user listing APIs implemented and tested.
 - OTP generation and email sending implemented.
 - All five Product CRUD APIs successfully tested through Postman.
-- Product image uploading tested through Postman and verified in Cloudinary.
-- Cloudinary image URL successfully opened and verified in a browser.
-- Order model, routes and order creation controller implemented.
-- Order API testing is pending.
+- Product image uploading and replacement tested through Postman and verified in Cloudinary.
+- Order model, routes and controller implemented.
+- All four Order Management APIs successfully tested through Postman.
+- Order status update restricted to admin users.
+- Order confirmation email successfully tested.
+- Razorpay payment routes defined and order creation controller implementation started.
 
 ## Pending Work
 
@@ -88,14 +104,12 @@
 - [ ] Complete registration only after successful OTP verification.
 - [ ] Handle OTP expiration and invalid OTP attempts.
 
-### Order Management
+### Payment Integration — Razorpay
 
-- [ ] Test order creation API.
-- [ ] Test retrieving all orders as an admin.
-- [ ] Test retrieving the authenticated user's orders.
-- [ ] Test updating order status as an admin.
-- [ ] Verify order data and references in MongoDB.
-- [ ] Test order confirmation email delivery through the order creation API.
+- [ ] Complete Razorpay payment order creation controller.
+- [ ] Implement payment verification controller.
+- [ ] Integrate payment processing with the order creation workflow.
+- [ ] Test payment order creation and payment verification.
 
 ### Future Backend Improvements
 
@@ -117,4 +131,4 @@
 
 ## Next Step
 
-**Continue Order Management development and testing, then proceed with the remaining backend features.**
+**Continue Razorpay payment integration, implement payment verification, and complete the remaining backend features.**
