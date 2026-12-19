@@ -249,7 +249,7 @@
    - `POST /api/payment/order` — Handles payment order creation.
    - `POST /api/payment/verify` — Handles payment verification.
 
-5. Started implementing the Razorpay order creation controller:
+5. Implemented the Razorpay order creation controller:
    - Imported the Razorpay SDK.
    - Imported Node.js `crypto` module.
    - Configured the Razorpay instance using API credentials from environment variables.
@@ -282,15 +282,94 @@
 - All four Order Management APIs were tested successfully through Postman.
 - Only an admin can update an order's status.
 - Order confirmation email delivery was successfully verified.
-- Payment routes have been defined, but payment verification is not yet implemented.
-- Razorpay order creation controller implementation has been started.
+- Razorpay order creation controller was implemented.
+- Payment verification implementation and testing were continued on December 19.
 
-### Pending Work
+---
 
-- Verify the OTP entered by the user.
-- Complete registration only after successful OTP verification.
-- Handle OTP expiration and invalid OTP attempts.
-- Complete Razorpay payment order creation.
-- Implement the Razorpay payment verification controller.
-- Test payment order creation and payment verification.
-- Continue remaining backend development.
+## 2026-12-19 — Cartify Backend Progress, Analytics, Database Seeding and Frontend Setup
+
+**Project:** Cartify — MERN E-commerce
+
+### Work Completed
+
+#### 1. Razorpay Payment Verification
+
+- Implemented the `verifyPayment` controller.
+- Extracted Razorpay order ID, payment ID and signature from the request body.
+- Generated an HMAC SHA256 signature using the Razorpay secret key.
+- Compared the generated signature with the signature received from Razorpay.
+- Returned a success or failure response based on the signature comparison.
+
+#### 2. Analytics Implementation and Testing
+
+- Created the analytics controller and configured the admin statistics endpoint.
+- Retrieved total users, orders and products using Mongoose `countDocuments()`.
+- Retrieved order documents using `Order.find({})`.
+- Calculated total order amount using JavaScript `reduce()`.
+- Protected the analytics endpoint using authentication and admin authorization middleware.
+- Successfully tested the Analytics API through Postman.
+
+#### 3. Database Seeding
+
+- Created `seed.js` in the backend folder.
+- Executed the seed script successfully.
+- Checked whether seeded users, products and orders were being retrieved correctly by sending requests to different APIs through Postman.
+
+#### 4. Frontend Initialization
+
+- Initialized the React frontend using Create React App.
+- Removed unnecessary initial files and code from `index.html`, `index.js` and `App.js`.
+- Started the frontend development server using `npm start`.
+- Installed Redux Toolkit for global state management.
+- Installed React Router DOM for client-side navigation.
+
+#### Concepts Learned
+
+**Backend and Analytics**
+
+- Purpose of the Razorpay payment verification process.
+- HMAC SHA256 signature generation.
+- `crypto.createHmac()`.
+- Why payment signatures are verified on the backend.
+- Mongoose `countDocuments()`.
+- Difference between retrieving documents and counting documents.
+- JavaScript `reduce()` for calculating totals.
+- How Mongoose models are used for database operations.
+
+**Frontend**
+
+- Purpose of Create React App.
+- React frontend project structure.
+- Purpose of Redux Toolkit.
+- Redux store, slices, actions and reducers.
+- `useSelector()` for accessing Redux state.
+- `useDispatch()` for dispatching Redux actions.
+- Managing shared state across React components.
+- Purpose of React Router DOM.
+- Client-side navigation without full-page browser refreshes.
+
+**Project Configuration**
+
+- Purpose of a root-level `package.json`.
+- Running multiple development processes using `concurrently`.
+- Managing frontend and backend through npm scripts.
+- Difference between development server execution and production build.
+- Purpose of the frontend production build.
+
+### Important Observations
+
+- Analytics API successfully tested through Postman.
+- Seed script executed successfully and seeded data retrieval checked through different APIs.
+- Razorpay order creation and payment verification controllers implemented; payment API testing remains pending.
+- Frontend development has officially started.
+- We are following monolithic deployment approach.
+- Separating frontend and backend deployments is planned as a future improvement.
+
+### Next Learning Goals
+
+- Continue React frontend development.
+- Understand the frontend component structure.
+- Implement navigation using React Router.
+- Understand and implement global state management using Redux Toolkit.
+- Connect frontend components with backend APIs.

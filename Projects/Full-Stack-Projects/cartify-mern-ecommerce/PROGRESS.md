@@ -1,6 +1,6 @@
 # Cartify — MERN E-commerce Project
 
-**Status:** Backend Development — Authentication, Product Management and Order Management Implemented and Tested; Payment Integration in Progress
+**Status:** Backend Core Implemented and Tested; Frontend Development Started; Razorpay Payment Testing Pending
 
 ## Completed Work
 
@@ -15,6 +15,9 @@
 - [x] Connected backend to MongoDB Atlas.
 - [x] Resolved MongoDB Atlas DNS resolution issue.
 - [x] Added Cloudinary, email and other required credentials to the `.env` file.
+- [x] Created `seed.js` to populate the database with sample users, products and orders.
+- [x] Executed the seed script successfully.
+- [x] Verified seeded data retrieval through different APIs using Postman.
 
 ### Authentication & Authorization
 
@@ -79,9 +82,32 @@
 - [x] Created `paymentRoutes.js`.
 - [x] Defined the payment order creation route: `POST /api/payment/order`.
 - [x] Defined the payment verification route: `POST /api/payment/verify`.
-- [x] Started implementing the Razorpay order creation controller.
-- [x] Integrated Razorpay SDK initialization in the controller.
+- [x] Implemented Razorpay SDK initialization in the controller.
+- [x] Implemented Razorpay order creation controller.
 - [x] Prepared payment order options with INR currency, amount conversion and a random receipt ID.
+- [x] Implemented payment verification controller using HMAC SHA256 signature generation and comparison.
+
+### Analytics
+
+- [x] Created analytics routes.
+- [x] Implemented `getAdminStats` controller.
+- [x] Implemented total user count using `countDocuments()`.
+- [x] Implemented total order count.
+- [x] Implemented total product count.
+- [x] Implemented total order amount calculation using JavaScript `reduce()`.
+- [x] Protected the analytics route using authentication and admin authorization.
+- [x] Successfully tested the Analytics API through Postman.
+
+### Frontend Setup
+
+- [x] Initialized the React frontend using Create React App.
+- [x] Removed unnecessary initial files and code from `index.html`, `index.js` and `App.js`.
+- [x] Installed Redux Toolkit for global state management.
+- [x] Installed React Router DOM for client-side navigation.
+- [x] Started the frontend development server using `npm start`.
+- [x] Installed `concurrently` in the main Cartify folder.
+- [x] Created a root-level `package.json` to manage frontend and backend scripts.
+- [x] Configured scripts for dependency installation, starting the frontend and backend simultaneously, and building the frontend.
 
 ## Current Status
 
@@ -90,11 +116,15 @@
 - OTP generation and email sending implemented.
 - All five Product CRUD APIs successfully tested through Postman.
 - Product image uploading and replacement tested through Postman and verified in Cloudinary.
-- Order model, routes and controller implemented.
+- Order model, routes and controller implemented and tested.
 - All four Order Management APIs successfully tested through Postman.
 - Order status update restricted to admin users.
 - Order confirmation email successfully tested.
-- Razorpay payment routes defined and order creation controller implementation started.
+- Razorpay order creation and payment verification controllers implemented; payment API testing is pending.
+- Analytics API implemented and successfully tested through Postman.
+- Database seed script executed successfully and seeded data retrieval checked through Postman.
+- React frontend initialized and frontend development setup configured.
+- Frontend development is now in progress.
 
 ## Pending Work
 
@@ -106,10 +136,10 @@
 
 ### Payment Integration — Razorpay
 
-- [ ] Complete Razorpay payment order creation controller.
-- [ ] Implement payment verification controller.
+- [ ] Test payment order creation API.
+- [ ] Test payment verification API.
 - [ ] Integrate payment processing with the order creation workflow.
-- [ ] Test payment order creation and payment verification.
+- [ ] Test the complete payment workflow.
 
 ### Future Backend Improvements
 
@@ -121,14 +151,30 @@
 - [ ] Improve invalid MongoDB ObjectId error handling.
 - [ ] Test additional authentication and authorization scenarios.
 
+### Frontend Development
+
+- [ ] Build frontend components and pages.
+- [ ] Implement Redux state management.
+- [ ] Configure React Router navigation.
+- [ ] Integrate frontend with backend APIs.
+- [ ] Implement authentication, product, cart, order and admin interfaces.
+
+### Future Architecture & Deployment Improvements
+
+- [ ] **Migrate from monolithic deployment to separate frontend and backend deployments.**
+  - Deploy the React frontend independently (e.g., Vercel).
+  - Deploy the Node.js/Express backend independently (e.g., Render).
+  - Configure production API URLs, CORS and environment variables.
+  - Test frontend-backend communication after migration.
+
 ### Remaining Development
 
-- [ ] Complete remaining backend features.
 - [ ] Complete frontend development.
-- [ ] Integrate frontend with backend APIs.
+- [ ] Complete frontend-backend integration.
 - [ ] Complete project testing.
 - [ ] Deploy the application.
+- [ ] Perform final project review and improvements.
 
 ## Next Step
 
-**Continue Razorpay payment integration, implement payment verification, and complete the remaining backend features.**
+**Continue frontend development and integrate the React application with the existing backend APIs.**
