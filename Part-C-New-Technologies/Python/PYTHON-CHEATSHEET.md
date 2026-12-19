@@ -690,6 +690,45 @@ student1.display()
 - Encapsulation — organize and control access to data.
 - Abstraction — expose essential behaviour while hiding implementation details.
 
+### Abstraction, Inheritance and Polymorphism in Python
+
+```python
+from abc import ABC, abstractmethod
+
+class Payment(ABC):
+
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+
+class UPIPayment(Payment):
+
+    def pay(self, amount):
+        return f"Paid {amount} using UPI"
+
+
+class CardPayment(Payment):
+
+    def pay(self, amount):
+        return f"Paid {amount} using Credit Card"
+
+
+payments = [UPIPayment(), CardPayment()]
+
+for payment in payments:
+    print(payment.pay(1500))
+```
+
+**Concepts demonstrated:**
+
+- **Abstraction:** `Payment` defines the required `pay()` method without specifying its implementation.
+- **Inheritance:** `UPIPayment` and `CardPayment` inherit from `Payment`.
+- **Method Overriding:** Both subclasses provide their own implementation of `pay()`.
+- **Polymorphism:** The same method call produces different results depending on the object.
+
+**Important:** These are separate OOP concepts that can work together in one implementation.
+
 ---
 
 ## 15. Common Python Mistakes

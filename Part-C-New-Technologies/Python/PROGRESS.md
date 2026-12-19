@@ -42,8 +42,37 @@ Build strong Python programming skills for practical software development, data 
 
 ## In Progress
 
+### 4. Python Object-Oriented Programming
+
+**Completed concepts:**
+
+- [x] Classes and objects
+- [x] Constructors (`__init__`)
+- [x] Instance variables and class variables
+- [x] Instance methods, class methods and static methods
+- [x] Inheritance
+- [x] `super()` and constructor chaining
+- [x] Method overriding
+- [x] Runtime polymorphism
+- [x] Duck typing
+- [x] Encapsulation
+- [x] Public, protected and private-style attributes
+- [x] Name mangling
+- [x] Properties (`@property`)
+- [x] Property setters
+- [x] Abstraction using ABC
+- [x] Abstract methods (`@abstractmethod`)
+
+**Remaining concepts:**
+
+- [ ] Magic / Dunder methods
+- [ ] Operator overloading
+- [ ] Composition
+- [ ] Practical OOP implementation
+
+### Other Python Topics
+
 - [ ] Python Mini Project — Student Management System
-- [ ] Python Object-Oriented Programming
 - [ ] Exception Handling
 - [ ] File Handling
 - [ ] Modules and Packages

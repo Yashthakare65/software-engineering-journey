@@ -69,10 +69,53 @@ Practical work:
 - Organized quick-reference material for Python syntax, data structures, functions and common operations.
 - Planned separate Python progress and learning-log documentation.
 
+### Python Object-Oriented Programming — December 19, 2026
+
+**Date status:** Confirmed session date.
+
+Topics studied:
+
+1. Classes and objects.
+2. Constructors using `__init__()`.
+3. Instance variables and class variables.
+4. Instance methods, class methods and static methods.
+5. Inheritance and constructor chaining using `super()`.
+6. Method overriding.
+7. Runtime polymorphism.
+8. Duck typing.
+9. Encapsulation:
+   - Public, protected and private-style attributes.
+   - Name mangling.
+   - `@property` and property setters.
+10. Abstraction:
+    - Abstract Base Classes (`ABC`).
+    - `@abstractmethod`.
+    - Implementing abstract methods in subclasses.
+
+Practical exercises:
+
+- BankAccount class with deposit and withdrawal operations.
+- Employee Management example using inheritance and polymorphism.
+- Payment System using abstract classes and method overriding.
+
+Additional concepts clarified:
+
+- Difference between `print()` and `return`.
+- Why functions without explicit return statements return `None`.
+- How Python properties work with getters and setters.
+
+Key learning outcome:
+
+- Understood the implementation of major OOP principles in Python and their differences from Java.
+- Successfully implemented inheritance, polymorphism, encapsulation and abstraction examples.
+
+OOP remains in progress. Magic methods, operator overloading and composition are still pending.
+
 ## Upcoming Sessions
 
+- Python OOP: Magic / Dunder Methods.
+- Operator overloading and composition.
 - Python Mini Project: Student Management System.
-- Object-Oriented Programming.
 - Exception handling and file handling.
 - NumPy and Pandas.
 
