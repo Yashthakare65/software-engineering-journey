@@ -62,12 +62,13 @@ Build strong Python programming skills for practical software development, data 
 - [x] Property setters
 - [x] Abstraction using ABC
 - [x] Abstract methods (`@abstractmethod`)
+- [x] Magic / Dunder methods (`__str__`, `__repr__`, `__len__`)
+- [x] Operator overloading (`__add__`, `__eq__`)
+- [x] Composition (HAS-A relationship)
+- [x] Dependency Injection — passing dependent objects through constructors
 
 **Remaining concepts:**
 
-- [ ] Magic / Dunder methods
-- [ ] Operator overloading
-- [ ] Composition
 - [ ] Practical OOP implementation
 
 ### Other Python Topics

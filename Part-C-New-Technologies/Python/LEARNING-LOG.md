@@ -119,6 +119,53 @@ OOP remains in progress. Magic methods, operator overloading and composition are
 - Exception handling and file handling.
 - NumPy and Pandas.
 
+## 2026-12-20 — Python OOP: Magic Methods, Operator Overloading and Composition
+
+### Work Completed
+
+1. Learned Python magic/dunder methods:
+   - `__str__()` — user-friendly object representation.
+   - `__repr__()` — developer-friendly object representation.
+   - `__len__()` — customizes the behaviour of `len()` for objects.
+
+2. Practiced magic methods by implementing a `Product` class with name, price and quantity attributes.
+
+3. Learned operator overloading:
+   - `__add__()` — customize the `+` operator.
+   - `__eq__()` — customize the `==` operator.
+   - Understood how Python internally invokes these methods.
+
+4. Implemented a `Money` class supporting addition and equality comparison.
+
+5. Learned composition and the HAS-A relationship.
+
+6. Implemented a `Computer` class containing a `Processor` object.
+
+7. Learned Dependency Injection by passing a Processor object through the Computer constructor instead of creating it internally.
+
+### Concepts Learned
+
+- Magic methods / dunder methods.
+- `__str__()` versus `__repr__()`.
+- Customizing `len()` using `__len__()`.
+- Operator overloading.
+- `__add__()` and `__eq__()`.
+- Type checking using `isinstance()`.
+- `NotImplemented` in unsupported operator comparisons.
+- Composition and HAS-A relationships.
+- Inheritance (IS-A) versus composition (HAS-A).
+- Dependency Injection
+
+### Practical Exercises
+
+- Product class with `__str__()`, `__repr__()` and `__len__()`.
+- Money class with `__add__()` and `__eq__()`.
+- Computer and Processor classes using composition.
+
+### Next Session
+
+Build a practical Python OOP project combining the concepts learned so far.
+
 ## Documentation Policy
 
 - Record meaningful learning sessions.

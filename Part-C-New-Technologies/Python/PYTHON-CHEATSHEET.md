@@ -729,6 +729,82 @@ for payment in payments:
 
 **Important:** These are separate OOP concepts that can work together in one implementation.
 
+### Magic / Dunder Methods
+
+Magic methods customize how objects behave with built-in operations.
+
+| Method       | Purpose                                                     |
+| ------------ | ----------------------------------------------------------- |
+| `__init__()` | Initialize an object                                        |
+| `__str__()`  | User-friendly representation; used by `str()` and `print()` |
+| `__repr__()` | Developer-friendly representation; used by `repr()`         |
+| `__len__()`  | Customize `len()`                                           |
+| `__add__()`  | Customize `+`                                               |
+| `__eq__()`   | Customize `==`                                              |
+
+```python
+class Money:
+    def __init__(self, amount):
+        self.amount = amount
+
+    def __add__(self, other):
+        if not isinstance(other, Money):
+            return NotImplemented
+        return Money(self.amount + other.amount)
+
+    def __eq__(self, other):
+        if not isinstance(other, Money):
+            return NotImplemented
+        return self.amount == other.amount
+
+    def __str__(self):
+        return str(self.amount)
+```
+
+### Operator Overloading
+
+Operator overloading allows custom classes to define the behaviour of operators using magic methods.
+
+| Operator | Method      |
+| -------- | ----------- |
+| `+`      | `__add__()` |
+| `-`      | `__sub__()` |
+| `==`     | `__eq__()`  |
+| `<`      | `__lt__()`  |
+| `>`      | `__gt__()`  |
+
+### Composition
+
+Composition means creating an object of one class inside another class. It represents a HAS-A relationship.
+
+```python
+class Engine:
+    def start(self):
+        print("Engine started")
+
+class Car:
+    def __init__(self):
+        self.engine = Engine()
+
+    def start_car(self):
+        self.engine.start()
+```
+
+- Inheritance: IS-A relationship.
+- Composition: HAS-A relationship.
+
+### Dependency Injection
+
+Dependency Injection means providing an object's dependency from outside, usually through its constructor.
+
+```python
+class Computer:
+    def __init__(self, processor):
+        self.processor = processor
+```
+
+It improves flexibility, reusability and testability.
+
 ---
 
 ## 15. Common Python Mistakes
