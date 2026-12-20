@@ -108,6 +108,20 @@
 - [x] Installed `concurrently` in the main Cartify folder.
 - [x] Created a root-level `package.json` to manage frontend and backend scripts.
 - [x] Configured scripts for dependency installation, starting the frontend and backend simultaneously, and building the frontend.
+- [x] Created additional frontend folders: `admin`, `components`, `context`, `pages`, `redux` and `styles`.
+- [x] Configured application routing in `App.jsx` using `BrowserRouter`, `Routes` and `Route`.
+- [x] Integrated Navbar, Footer and Home components into the application.
+- [x] Created `AuthContext.jsx` with `AuthContext` and `AuthProvider`.
+- [x] Implemented user authentication state using React Context and `useState()`.
+- [x] Implemented login and logout functions using localStorage.
+- [x] Wrapped the main application with `AuthProvider`.
+- [x] Created reusable `ProductCard` component to display product images, names, prices and product detail links.
+- [x] Updated Navbar with authentication context and Redux cart state.
+- [x] Implemented conditional navigation based on user authentication and role.
+- [x] Added logout functionality with navigation to the login page.
+- [x] Updated Home page to fetch products from `/api/products`.
+- [x] Implemented loading state and asynchronous API request handling.
+- [x] Selected the first four products using `slice()` and rendered them using `map()` and `ProductCard`.
 
 ## Current Status
 
@@ -125,6 +139,11 @@
 - Database seed script executed successfully and seeded data retrieval checked through Postman.
 - React frontend initialized and frontend development setup configured.
 - Frontend development is now in progress.
+- Frontend folder structure and initial application routing configured.
+- Authentication context integrated into the React application.
+- Reusable ProductCard component created.
+- Navbar integrated with authentication context and Redux cart state.
+- Home page configured to fetch and display featured products from the backend API.
 
 ## Pending Work
 
@@ -153,10 +172,10 @@
 
 ### Frontend Development
 
-- [ ] Build frontend components and pages.
-- [ ] Implement Redux state management.
-- [ ] Configure React Router navigation.
-- [ ] Integrate frontend with backend APIs.
+- [ ] Complete frontend components and pages.
+- [ ] Complete Redux state management for the application.
+- [ ] Configure navigation for all application pages.
+- [ ] Complete frontend-backend API integration.
 - [ ] Implement authentication, product, cart, order and admin interfaces.
 
 ### Future Architecture & Deployment Improvements

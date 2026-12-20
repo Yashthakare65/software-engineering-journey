@@ -1,0 +1,149 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.85rem clamp(1rem, 5vw, 4rem);
+  color: #f8fafc;
+  background: #17212b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+}
+
+.navbar-brand {
+  flex-shrink: 0;
+}
+
+.navbar-brand a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.navbar-logo {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 0.65rem;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.35rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.navbar-links li {
+  min-width: 0;
+}
+
+.navbar-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.7rem;
+  color: #d6dee8;
+  border-radius: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.navbar-links a:hover,
+.navbar-links a:focus-visible {
+  color: #a7f3d0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-links a:focus-visible,
+.navbar-brand a:focus-visible,
+.btn-logout:focus-visible {
+  outline: 2px solid #a7f3d0;
+  outline-offset: 3px;
+}
+
+.btn-logout {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.9rem;
+  color: #17212b;
+  background: #a7f3d0;
+  border: 1px solid #a7f3d0;
+  border-radius: 0.55rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.btn-logout:hover {
+  background: #6ee7b7;
+  border-color: #6ee7b7;
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .navbar-logo {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .navbar-brand a {
+    font-size: 1.3rem;
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
+    gap: 0.15rem 0.25rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .navbar-links a {
+    min-height: 2.2rem;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-logout {
+    min-height: 2.2rem;
+    padding: 0.35rem 0.7rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .navbar-links {
+    column-gap: 0.1rem;
+  }
+
+  .navbar-links a {
+    padding-right: 0.4rem;
+    padding-left: 0.4rem;
+    font-size: 0.85rem;
+  }
+}

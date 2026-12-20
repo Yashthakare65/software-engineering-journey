@@ -373,3 +373,88 @@
 - Implement navigation using React Router.
 - Understand and implement global state management using Redux Toolkit.
 - Connect frontend components with backend APIs.
+
+---
+
+## 2026-12-20 — Cartify Frontend Development: Initial Setup and React Components
+
+**Project:** Cartify — MERN E-commerce
+
+### Work Completed
+
+1. Created additional frontend folders:
+   - `admin`
+   - `components`
+   - `context`
+   - `pages`
+   - `redux`
+   - `styles`
+
+2. Configured the main application in `App.jsx`:
+   - Integrated React Router using `BrowserRouter`, `Routes` and `Route`.
+   - Added the Home route.
+   - Integrated Navbar and Footer components.
+
+3. Created `AuthContext.jsx`:
+   - Created `AuthContext` using `createContext()`.
+   - Implemented `AuthProvider`.
+   - Added user state using `useState()`.
+   - Implemented login and logout functions.
+   - Stored and removed user information using localStorage.
+
+4. Wrapped the main application with `AuthProvider` in the React entry file.
+
+5. Created reusable `ProductCard.jsx`:
+   - Displays product image, name and price.
+   - Receives product information through props.
+   - Added navigation to individual product details using React Router's `Link`.
+
+6. Updated `Navbar.jsx`:
+   - Integrated authentication context using `useContext()`.
+   - Integrated Redux cart state using `useSelector()`.
+   - Displayed dynamic cart item count.
+   - Added conditional navigation for logged-in and logged-out users.
+   - Added user name and admin navigation based on user role.
+   - Implemented logout functionality with navigation to the login page.
+
+7. Updated `Home.jsx`:
+   - Implemented product and loading states using `useState()`.
+   - Added product fetching using `fetch()` inside `useEffect()`.
+   - Used async/await and try/catch/finally for API request handling.
+   - Selected the first four products using `slice()`.
+   - Rendered product cards using `map()` and the reusable ProductCard component.
+
+### Concepts Learned
+
+- React component organization and folder structure.
+- React Router: `BrowserRouter`, `Routes`, `Route` and `Link`.
+- React Context API using `createContext()` and `useContext()`.
+- Context Provider and the `children` prop.
+- React state management using `useState()`.
+- React side effects using `useEffect()`.
+- Redux state access using `useSelector()`.
+- Passing data between components using props.
+- Reusable React components.
+- Conditional rendering using ternary operators and logical AND (`&&`).
+- Client-side navigation using `useNavigate()`.
+- Browser localStorage and `JSON.stringify()`.
+- Fetching backend API data using `fetch()`.
+- Processing API responses using `response.json()`.
+- Async/await and try/catch/finally in API requests.
+- JavaScript array methods: `slice()` and `map()`.
+- Dynamic rendering of product information.
+
+### Important Observations
+
+- Authentication information is currently stored in React state and localStorage.
+- The authentication context is available to components inside the AuthProvider.
+- Navbar uses authentication context and Redux to display dynamic navigation information.
+- The Home page is configured to request products from `/api/products` and display the first four products.
+- Frontend API integration and runtime behavior still need to be verified.
+
+### Pending Work
+
+- Continue frontend page and component development.
+- Complete and verify frontend-backend integration.
+- Implement remaining authentication pages and functionality.
+- Continue Cartify development and testing.
