@@ -458,3 +458,100 @@
 - Complete and verify frontend-backend integration.
 - Implement remaining authentication pages and functionality.
 - Continue Cartify development and testing.
+
+---
+
+## 2026-12-21 — Cartify Frontend Development: Redux Toolkit and API Integration
+
+**Project:** Cartify — MERN E-commerce
+
+### Work Completed
+
+1. Implemented initial CSS styling:
+   - Added basic styling for Navbar, Footer and ProductCard.
+   - Defined global CSS styles.
+
+2. Configured Redux Store in `store.js`:
+   - Imported `configureStore()` from Redux Toolkit.
+   - Registered the cart reducer under the `cart` key.
+
+3. Created and configured `cartSlice.js`:
+   - Defined the initial cart state.
+   - Implemented `addToCart` to add or replace products.
+   - Implemented `removeFromCart` to remove products using their IDs.
+   - Implemented `clearCart` to empty the cart.
+   - Added localStorage integration to persist cart information.
+
+4. Connected Redux to the React application:
+   - Imported `Provider` from `react-redux`.
+   - Wrapped the application with Redux Provider.
+   - Passed the configured store to Provider.
+
+5. Configured frontend-backend development communication:
+   - Added the backend proxy URL to the frontend `package.json`.
+   - Configured backend CORS to allow requests from the frontend development origin.
+   - Successfully retrieved products from the backend and displayed them on the Home page.
+
+### Concepts Learned
+
+**React and State Management**
+
+- Difference between props, Context API and Redux.
+- Parent-to-child data sharing and prop drilling.
+- Purpose of centralized state management.
+- Redux and Redux Store.
+- Redux Toolkit and `configureStore()`.
+- Registering multiple reducers under named keys.
+- Redux slices using `createSlice()`.
+- Initial state and reducers.
+- Actions, action payloads and dispatch.
+- Reading Redux state using `useSelector()`.
+- Connecting Redux to React using `Provider`.
+- Redux unidirectional data flow.
+- Difference between Redux state and persistent browser storage.
+
+**Redux Cart Operations**
+
+- JavaScript array methods: `find()`, `map()` and `filter()`.
+- Spread operator for creating updated arrays.
+- Checking existing products using their IDs.
+- Adding, replacing and removing cart products.
+- Clearing cart state.
+- Redux Toolkit's Immer integration and mutation-like reducer syntax.
+
+**Browser Storage and Data Management**
+
+- Browser localStorage.
+- `getItem()`, `setItem()` and `removeItem()`.
+- `JSON.parse()` and `JSON.stringify()`.
+- Restoring cart state from localStorage.
+- Difference between in-memory Redux state and persistent localStorage data.
+- Difference between application state, database storage and browser caching.
+
+**Frontend-Backend Communication**
+
+- Create React App development proxy.
+- CORS (Cross-Origin Resource Sharing).
+- Frontend and backend development ports.
+- How proxy forwarding works with relative API URLs.
+- Difference between proxy configuration and CORS.
+- Frontend API requests using `fetch()`.
+- Receiving and displaying backend product data.
+
+### Important Observations
+
+- Redux Store and cart reducers have been implemented.
+- Cart actions have not yet been tested through the actual UI.
+- Cart persistence is configured using localStorage.
+- The current `addToCart` implementation replaces an existing product rather than incrementing its quantity.
+- localStorage operations are currently performed inside reducers; moving persistence outside reducers is a future improvement.
+- Initial frontend-backend product retrieval was successfully tested by displaying products on the Home page.
+- Further UI styling and refinement will be handled in a future phase.
+
+### Pending Work
+
+- Test Redux cart operations through the frontend UI.
+- Implement cart quantity management.
+- Continue frontend page and component development.
+- Continue frontend-backend integration for remaining features.
+- Improve UI design and responsiveness in a future refinement phase.

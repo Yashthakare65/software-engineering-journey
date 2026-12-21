@@ -122,6 +122,17 @@
 - [x] Updated Home page to fetch products from `/api/products`.
 - [x] Implemented loading state and asynchronous API request handling.
 - [x] Selected the first four products using `slice()` and rendered them using `map()` and `ProductCard`.
+- [x] Created initial CSS styling for Navbar, Footer and ProductCard components.
+- [x] Defined global CSS styles for the frontend application.
+- [x] Configured Redux Store using Redux Toolkit's `configureStore()`.
+- [x] Created `cartSlice.js` using `createSlice()`.
+- [x] Implemented `addToCart`, `removeFromCart` and `clearCart` reducers.
+- [x] Integrated cart persistence using localStorage.
+- [x] Connected the Redux Store to React using React Redux's `Provider`.
+- [x] Configured the frontend development proxy to forward API requests to the backend.
+- [x] Configured backend CORS for the frontend development origin.
+- [x] Successfully integrated the Home page with the backend product API.
+- [x] Verified that products fetched from the backend are displayed on the Home page.
 
 ## Current Status
 
@@ -144,6 +155,11 @@
 - Reusable ProductCard component created.
 - Navbar integrated with authentication context and Redux cart state.
 - Home page configured to fetch and display featured products from the backend API.
+- Initial CSS styling and global styles implemented for the frontend.
+- Redux Store and cart slice implemented with add, remove and clear operations.
+- Cart data persistence configured using localStorage; Redux cart operations still require UI testing.
+- Frontend development proxy and backend CORS configured.
+- Successfully tested initial frontend-backend integration by retrieving and displaying products on the Home page.
 
 ## Pending Work
 
@@ -175,7 +191,6 @@
 - [ ] Complete frontend components and pages.
 - [ ] Complete Redux state management for the application.
 - [ ] Configure navigation for all application pages.
-- [ ] Complete frontend-backend API integration.
 - [ ] Implement authentication, product, cart, order and admin interfaces.
 
 ### Future Architecture & Deployment Improvements
