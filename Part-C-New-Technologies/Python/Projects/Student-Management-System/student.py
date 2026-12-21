@@ -19,3 +19,18 @@ class Student:
 
     def __str__(self):
         return f"ID: {self.student_id}, Name: {self.name}, Marks: {self.marks}"
+
+    def to_dict(self):
+        return {
+            "student_id": self.student_id,
+            "name": self.name,
+            "marks": self.marks
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            data["student_id"],
+            data["name"],
+            data["marks"]
+        )

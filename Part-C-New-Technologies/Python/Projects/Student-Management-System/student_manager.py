@@ -1,3 +1,6 @@
+import json
+from student import Student
+
 
 class StudentManager:
     def __init__(self):
@@ -34,6 +37,7 @@ class StudentManager:
 
         student.marks = new_marks
         print("Student marks updated successfully.")
+        return True
 
     def delete_student(self, student_id):
         student = self.search_student(student_id)
@@ -43,6 +47,7 @@ class StudentManager:
 
         self.students.remove(student)
         print("Student deleted successfully.")
+        return True
 
     def calculate_average(self):
         if not self.students:
@@ -67,3 +72,29 @@ class StudentManager:
                 topper = student
 
         return topper
+
+    def save_students(self):
+        studentslist = []
+        for student in self.students:
+            studentdict = student.to_dict()
+            studentslist.append(studentdict)
+        with open("students.json", "w") as file:
+            json.dump(studentslist, file, indent=4)
+
+    def load_students(self):
+        try:
+            with open("students.json", "r") as file:
+                studentsdata = json.load(file)
+        except FileNotFoundError:
+            self.students = []
+            print("No existing records found. Starting fresh.")
+        except json.JSONDecodeError as error:
+            raise ValueError(
+                "Student data file is corrupted or contains invalid JSON."
+            ) from error
+        else:
+            self.students = []
+
+            for student in studentsdata:
+                student = Student.from_dict(student)
+                self.students.append(student)
