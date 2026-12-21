@@ -660,6 +660,115 @@ with open("data.txt", "a") as file:
 
 Using `with` automatically handles closing the file.
 
+## 13.1 JSON Handling and Object Serialization
+
+Python provides the built-in `json` module to convert Python data into JSON and vice versa.
+
+### Import
+
+```python
+import json
+```
+
+### Python and JSON data mapping
+
+| Python       | JSON         |
+| ------------ | ------------ |
+| dict         | object       |
+| list         | array        |
+| str          | string       |
+| int / float  | number       |
+| True / False | true / false |
+| None         | null         |
+
+### Important JSON functions
+
+| Function       | Purpose                              | Input / Output  |
+| -------------- | ------------------------------------ | --------------- |
+| `json.dumps()` | Convert Python data into JSON string | Python → String |
+| `json.loads()` | Convert JSON string into Python data | String → Python |
+| `json.dump()`  | Write Python data into a JSON file   | Python → File   |
+| `json.load()`  | Read JSON data from a file           | File → Python   |
+
+### String serialization and deserialization
+
+```python
+student = {
+    "student_id": 101,
+    "name": "Yash",
+    "marks": 95
+}
+
+# Python dictionary → JSON string
+student_json = json.dumps(student, indent=4)
+
+# JSON string → Python dictionary
+student_data = json.loads(student_json)
+```
+
+### File serialization and deserialization
+
+```python
+# Save JSON data
+with open("students.json", "w") as file:
+    json.dump(student, file, indent=4)
+
+# Load JSON data
+with open("students.json", "r") as file:
+    student_data = json.load(file)
+```
+
+### Custom object serialization
+
+JSON cannot directly serialize custom Python class instances. Convert objects into dictionaries first.
+
+```python
+class Student:
+    def __init__(self, student_id, name, marks):
+        self.student_id = student_id
+        self.name = name
+        self.marks = marks
+
+    def to_dict(self):
+        return {
+            "student_id": self.student_id,
+            "name": self.name,
+            "marks": self.marks
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            data["student_id"],
+            data["name"],
+            data["marks"]
+        )
+```
+
+### Handling JSON errors
+
+```python
+try:
+    with open("students.json", "r") as file:
+        students = json.load(file)
+
+except FileNotFoundError:
+    print("JSON file not found.")
+
+except json.JSONDecodeError:
+    print("JSON file contains invalid data.")
+```
+
+**Important concepts:**
+
+- Serialization: Python object/data → JSON-compatible data.
+- Deserialization: JSON data → Python data/object.
+- `indent=4` makes JSON files easier to read.
+- `json.load()` returns standard Python structures, not custom class objects.
+- `JSONDecodeError` occurs when JSON content cannot be parsed.
+- `FileNotFoundError` occurs when the requested file does not exist.
+- Use `with open()` to ensure files are properly closed.
+
 ---
 
 ## 14. Object-Oriented Programming (Quick Reference)

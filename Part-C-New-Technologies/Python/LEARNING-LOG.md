@@ -166,6 +166,55 @@ OOP remains in progress. Magic methods, operator overloading and composition are
 
 Build a practical Python OOP project combining the concepts learned so far.
 
+## 2026-12-21 — Python File Handling, JSON and Student Management System
+
+### Work Completed
+
+1. Learned JSON fundamentals and Python's `json` module.
+2. Practiced JSON serialization and deserialization.
+3. Learned the differences between:
+   - `json.dumps()` and `json.loads()`
+   - `json.dump()` and `json.load()`
+4. Practiced file handling using `open()` and context managers (`with`).
+5. Learned file modes: `r`, `w`, `a` and `x`.
+6. Practiced handling `FileNotFoundError`.
+7. Learned how to convert custom Python objects into dictionaries and reconstruct objects from dictionaries.
+
+### Student Management System — Practical Implementation
+
+1. Implemented `to_dict()` in the Student class.
+2. Implemented `from_dict()` using `@classmethod`.
+3. Implemented `save_students()` in StudentManager.
+4. Implemented `load_students()` in StudentManager.
+5. Integrated automatic data loading at application startup.
+6. Integrated saving after successful student modifications and before application exit.
+
+### Testing Completed
+
+- Successfully saved and restored multiple student records.
+- Tested loading through multiple StudentManager instances.
+- Verified repeated loading does not create duplicate records.
+- Tested adding, updating and deleting students across application restarts.
+- Tested duplicate IDs, invalid marks, missing student IDs and missing JSON files.
+- All seven persistence-related application test cases passed.
+
+### Important Concepts Learned
+
+- JSON stores standard data structures, not custom Python objects directly.
+- Serialization converts Python objects into JSON-compatible data.
+- Deserialization reconstructs Python objects from loaded dictionaries.
+- `self.students = []` resets the existing in-memory collection before loading saved records.
+- Python objects exist in RAM, while JSON files provide persistent disk storage.
+- `FileNotFoundError` and `JSONDecodeError` represent different file-loading problems.
+
+### Next Session
+
+- Python Modules and Packages — imports, creating modules, package structure and `__init__.py`.
+- Iterators and Iterables — `iter()`, `next()` and the iterator protocol.
+- Generators — `yield`, generator functions and generator expressions.
+- Practical Python implementation using modules and packages.
+- Introduction to NumPy — arrays, dimensions and basic operations.
+
 ## Documentation Policy
 
 - Record meaningful learning sessions.

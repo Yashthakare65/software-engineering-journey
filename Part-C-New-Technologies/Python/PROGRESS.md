@@ -40,8 +40,6 @@ Build strong Python programming skills for practical software development, data 
 - [x] Lambda functions
 - [x] map() and filter()
 
-## In Progress
-
 ### 4. Python Object-Oriented Programming
 
 **Completed concepts:**
@@ -66,18 +64,12 @@ Build strong Python programming skills for practical software development, data 
 - [x] Operator overloading (`__add__`, `__eq__`)
 - [x] Composition (HAS-A relationship)
 - [x] Dependency Injection — passing dependent objects through constructors
+- [x] Practical OOP implementation — Student Management System
+- [x] Python Mini Project — Student Management System
+- [x] Exception Handling
+- [x] File Handling
 
-**Remaining concepts:**
-
-- [ ] Practical OOP implementation
-
-### Other Python Topics
-
-- [ ] Python Mini Project — Student Management System
-- [ ] Exception Handling
-- [ ] File Handling
-- [ ] Modules and Packages
-- [ ] Iterators and Generators
+## In Progress
 
 ## Upcoming Learning
 
@@ -95,9 +87,20 @@ Build strong Python programming skills for practical software development, data 
 
 ## Practical Projects
 
-| Project                   | Status  |
-| ------------------------- | ------- |
-| Student Management System | Planned |
+| Project                   | Status    |
+| ------------------------- | --------- |
+| Student Management System | Completed |
+
+### Student Management System — Completed
+
+- [x] Implemented Student and StudentManager classes.
+- [x] Applied encapsulation and property validation.
+- [x] Implemented CRUD operations.
+- [x] Implemented class average and topper calculations.
+- [x] Implemented object serialization and deserialization.
+- [x] Integrated JSON-based data persistence.
+- [x] Tested application restart and repeated loading.
+- [x] Handle corrupted JSON files (`JSONDecodeError`).
 
 ## Documentation Note
 
