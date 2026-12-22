@@ -69,6 +69,25 @@ Build strong Python programming skills for practical software development, data 
 - [x] Exception Handling
 - [x] File Handling
 
+### 5. Python Modules and Packages
+
+- [x] Modules and importing reusable code
+- [x] Import styles: `import`, `from ... import` and aliases
+- [x] Packages and subpackages
+- [x] `__init__.py` and exposing package-level imports
+- [x] Absolute and relative imports
+
+### 6. Iterators and Generators
+
+- [x] Iterable vs iterator
+- [x] `iter()` and `next()`
+- [x] Iterator protocol: `__iter__()` and `__next__()`
+- [x] Custom iterator implementation
+- [x] `StopIteration` and how `for` loops consume iterators
+- [x] Generator functions and `yield`
+- [x] Generator execution, pausing and resuming
+- [x] Generator expressions and lazy evaluation
+
 ## In Progress
 
 ## Upcoming Learning

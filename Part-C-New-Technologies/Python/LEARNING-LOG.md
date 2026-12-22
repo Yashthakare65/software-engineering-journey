@@ -215,6 +215,48 @@ Build a practical Python OOP project combining the concepts learned so far.
 - Practical Python implementation using modules and packages.
 - Introduction to NumPy — arrays, dimensions and basic operations.
 
+## 2026-12-22 — Python Modules, Packages, Iterators and Generators
+
+### Modules and Packages
+
+- Learned what Python modules are and how to import reusable functions from separate `.py` files.
+- Practiced import styles including `import module`, `from module import name` and aliases.
+- Learned how packages organize related modules into directories, and how subpackages organize larger projects.
+- Understood the role of `__init__.py` in regular packages and how it can expose functions for convenient package-level imports.
+- Compared absolute imports with relative imports, including the meaning of `.` for the current package.
+- Discussed how a root application module can import functionality from nested packages using the full package path or re-exported names.
+
+### Iterators and Iterables
+
+- Distinguished iterables (such as lists, tuples and dictionaries) from iterator objects.
+- Learned how `iter()` obtains an iterator and how `next()` requests its next value.
+- Studied the iterator protocol through `__iter__()` and `__next__()`.
+- Implemented a custom `EvenNumberIterator` that yields even numbers up to a limit.
+- Traced how a `for` loop obtains an iterator, repeatedly calls `next()` and stops when `StopIteration` is raised.
+- Clarified why a custom iterator's `__iter__()` commonly returns `self`: the object itself already implements the iterator protocol.
+
+### Generators
+
+- Learned how generator functions use `yield` to produce values one at a time.
+- Traced generator creation, first execution, pausing at `yield`, resuming on the next request and completion.
+- Implemented a countdown generator.
+- Learned generator expressions and compared them with list comprehensions.
+- Understood lazy evaluation and why generators can avoid storing all transformed results at once.
+- Practiced reasoning about generator state and successive `next()` calls.
+
+### Practical Work and Key Takeaways
+
+- Created a separate operations module and imported its functions into a main file.
+- Worked through package and subpackage import examples, including package-level re-exports.
+- Implemented and reviewed a custom iterator and generator examples.
+- Key distinction: an iterable can provide an iterator; an iterator produces the next item; a generator is a convenient kind of iterator.
+- A generator expression is written with parentheses, while a list comprehension uses square brackets.
+- Generators are generally consumed in one pass; create a new generator when another traversal is needed.
+
+### Next Session
+
+- NumPy — arrays, dimensions, indexing, slicing and basic operations.
+
 ## Documentation Policy
 
 - Record meaningful learning sessions.

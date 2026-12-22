@@ -950,7 +950,165 @@ Typical average-case time complexity for common operations:
 
 ---
 
-## 17. AI/ML Python Learning — Upcoming Reference Topics
+## 17. Modules and Packages
+
+A **module** is a Python file (`.py`) containing reusable code. A **package** organizes related modules in a directory; a package can contain subpackages.
+
+### Example structure
+
+```text
+project/
+├── main.py
+└── calculations/
+    ├── __init__.py
+    ├── arithmetic.py
+    └── statistics.py
+```
+
+### Import styles
+
+```python
+from calculations.arithmetic import add
+add(10, 20)
+
+import calculations.arithmetic as arithmetic
+arithmetic.add(10, 20)
+```
+
+### Package-level imports with `__init__.py`
+
+```python
+# calculations/__init__.py
+from .arithmetic import add, subtract
+from .statistics import calculate_average
+```
+
+```python
+# main.py
+from calculations import add, calculate_average
+```
+
+- `__init__.py` can initialize a regular package and expose selected names.
+- Modern Python also supports namespace packages without `__init__.py`.
+- `from calculations.arithmetic import add` is an absolute import from the project import root.
+- `from .arithmetic import add` is a relative import from the current package.
+- `.` means the current package; `..` means the parent package.
+- Relative imports are normally used within packages. Run the application from its package/project context rather than executing an internal module directly.
+
+---
+
+## 18. Iterators and Generators
+
+### Iterable vs iterator
+
+- **Iterable:** An object that can provide an iterator, such as a list, tuple, string or dictionary.
+- **Iterator:** An object that produces values one at a time and maintains its current state.
+- `iter(iterable)` obtains an iterator.
+- `next(iterator)` requests the next value.
+- An exhausted iterator raises `StopIteration`.
+
+```python
+numbers = [10, 20, 30]
+
+iterator = iter(numbers)
+
+print(next(iterator))  # 10
+print(next(iterator))  # 20
+```
+
+Dictionary iteration returns keys by default:
+
+```python
+students = {"A": 80, "B": 90}
+iterator = iter(students)
+print(next(iterator))  # A
+```
+
+### Iterator protocol
+
+An iterator implements `__iter__()` and `__next__()`.
+
+```python
+class EvenNumberIterator:
+    def __init__(self, limit):
+        self.limit = limit
+        self.current = 2
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.current <= self.limit:
+            value = self.current
+            self.current += 2
+            return value
+        raise StopIteration
+```
+
+```python
+for number in EvenNumberIterator(10):
+    print(number)  # 2, 4, 6, 8, 10
+```
+
+- `__iter__()` returns an iterator. In this example, `self` is returned because the object is already an iterator.
+- `__next__()` returns the next value and updates the object's state.
+- A `for` loop obtains an iterator and repeatedly requests values until `StopIteration` ends the loop.
+
+### Generator functions and `yield`
+
+A function containing `yield` is a generator function. Calling it creates a generator object; its body starts executing when values are requested.
+
+```python
+def countdown(start):
+    current = start
+    while current >= 1:
+        yield current
+        current -= 1
+
+for number in countdown(5):
+    print(number)  # 5, 4, 3, 2, 1
+```
+
+- `yield` produces a value and pauses execution.
+- The next request resumes execution after the previous `yield`.
+- Local variables and execution state are preserved between requests.
+- When the function finishes, the generator raises `StopIteration` automatically.
+
+### Generator expressions
+
+```python
+numbers = range(1, 51)
+
+# List comprehension: builds a list
+squares_list = [x ** 2 for x in numbers if x % 3 == 0]
+
+# Generator expression: produces values on demand
+squares_gen = (x ** 2 for x in numbers if x % 3 == 0)
+
+print(next(squares_gen))  # 9
+print(next(squares_gen))  # 36
+```
+
+General syntax:
+
+```python
+(expression for item in iterable if condition)
+```
+
+### List comprehension vs generator expression
+
+| List comprehension                           | Generator expression                                            |
+| -------------------------------------------- | --------------------------------------------------------------- |
+| Uses `[]`                                    | Uses `()`                                                       |
+| Evaluates and stores all results immediately | Produces results on demand                                      |
+| Supports indexing and repeated traversal     | No direct indexing; generally single-pass                       |
+| Useful when the full collection is needed    | Useful for lazy processing and reducing intermediate memory use |
+
+Generators are not always better: choose a list when you need indexing, repeated traversal or all results stored for reuse.
+
+---
+
+## 19. AI/ML Python Learning — Upcoming Reference Topics
 
 These will be added as I learn them:
 
