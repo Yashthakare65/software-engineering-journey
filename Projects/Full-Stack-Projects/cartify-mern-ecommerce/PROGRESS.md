@@ -133,6 +133,20 @@
 - [x] Configured backend CORS for the frontend development origin.
 - [x] Successfully integrated the Home page with the backend product API.
 - [x] Verified that products fetched from the backend are displayed on the Home page.
+- [x] Created About, Disclaimer and Return Policy pages.
+- [x] Configured React Router routes for About, Disclaimer and Return Policy.
+- [x] Added navigation links to the Footer for the new pages.
+- [x] Created Register and Login components with controlled form inputs.
+- [x] Connected Register and Login components with AuthContext.
+- [x] Configured Register and Login routes.
+- [x] Defined initial authentication page styling in `auth.css`.
+- [x] Created ProductDetail component to display individual product information.
+- [x] Integrated individual product fetching using the product ID from the URL.
+- [x] Connected ProductDetail with Redux cart actions.
+- [x] Successfully tested navigation from View Details to the corresponding Product Detail page.
+- [x] Verified that the correct product information is displayed.
+- [x] Successfully tested adding a product to the cart through the Product Detail page.
+- [x] Verified that the Navbar cart count updates after adding a product.
 
 ## Current Status
 
@@ -160,6 +174,10 @@
 - Cart data persistence configured using localStorage; Redux cart operations still require UI testing.
 - Frontend development proxy and backend CORS configured.
 - Successfully tested initial frontend-backend integration by retrieving and displaying products on the Home page.
+- About, Disclaimer and Return Policy pages created and their routes configured.
+- Login and Register components implemented and connected with AuthContext.
+- Product Detail page implemented and successfully tested in the browser.
+- Add to Cart interaction tested, with the Navbar cart count updating successfully.
 
 ## Pending Work
 

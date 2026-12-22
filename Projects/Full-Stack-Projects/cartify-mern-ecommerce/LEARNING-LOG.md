@@ -555,3 +555,83 @@
 - Continue frontend page and component development.
 - Continue frontend-backend integration for remaining features.
 - Improve UI design and responsiveness in a future refinement phase.
+
+---
+
+## 2026-12-22 — Cartify Frontend Development: Authentication Pages and Product Details
+
+**Project:** Cartify — MERN E-commerce
+
+### Work Completed
+
+1. Created additional frontend pages:
+   - `About.jsx`
+   - `Disclaimer.jsx`
+   - `ReturnPolicy.jsx`
+
+2. Configured React Router routes for the three pages and added their navigation links to the Footer.
+
+3. Created `Register.jsx`:
+   - Implemented name, email and password input fields.
+   - Managed form values using `useState()`.
+   - Integrated the registration API using `fetch()`.
+   - Connected the component with `AuthContext`.
+   - Added navigation to the Login page.
+
+4. Created `Login.jsx`:
+   - Implemented email and password input fields.
+   - Managed form values using `useState()`.
+   - Integrated the login API using `fetch()`.
+   - Connected the component with `AuthContext`.
+   - Added response handling and navigation after successful login.
+   - Added navigation to the Register page.
+
+5. Configured Login and Register routes in `App.jsx`.
+
+6. Defined initial authentication page styling in `auth.css`.
+
+7. Created `ProductDetail.jsx`:
+   - Retrieved the product ID using React Router's `useParams()`.
+   - Implemented individual product fetching using `useEffect()` and `fetch()`.
+   - Added loading and product-not-found states.
+   - Displayed product image, name, price, description and stock information.
+   - Added breadcrumb navigation.
+
+8. Connected the Product Detail page with Redux cart functionality using `useDispatch()` and the `addToCart` action.
+
+### Testing and Verification
+
+- Successfully opened the corresponding Product Detail page by clicking View Details.
+- Verified that the selected product's information was displayed correctly.
+- Tested Add to Cart from the Product Detail page.
+- Verified that the Navbar cart count increased after adding a product.
+
+### Concepts Learned
+
+- React Router's `useParams()` for retrieving URL parameters.
+- Fetching individual product information using a dynamic API URL.
+- React `useEffect()` for handling API requests when a component mounts or its dependencies change.
+- Controlled form inputs using `useState()`.
+- Handling form submission using `onSubmit` and `preventDefault()`.
+- Sending POST requests using `fetch()`.
+- Sending JSON request bodies using `JSON.stringify()`.
+- Processing API responses using `response.json()`.
+- Checking API response status using `response.ok`.
+- Using React Context to access authentication functions.
+- Client-side navigation using `useNavigate()`.
+- Redux `useDispatch()` for dispatching cart actions.
+- Connecting product information with Redux cart state.
+
+### Important Observations
+
+- Product Detail navigation and product information retrieval were successfully verified in the browser.
+- Adding products from the Product Detail page successfully updates the Navbar cart count.
+- Complete cart operations, including quantity management and removal, still require further UI implementation and testing.
+- Login and registration components have been implemented; complete browser-based authentication testing remains pending.
+
+### Pending Work
+
+- Continue Cart page development.
+- Implement cart quantity management and product removal.
+- Test complete registration and login workflows through the frontend.
+- Continue frontend development and API integration.
