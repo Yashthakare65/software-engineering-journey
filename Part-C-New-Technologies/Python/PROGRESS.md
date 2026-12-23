@@ -88,11 +88,29 @@ Build strong Python programming skills for practical software development, data 
 - [x] Generator execution, pausing and resuming
 - [x] Generator expressions and lazy evaluation
 
+### 7. NumPy
+
+- [x] NumPy fundamentals and importing with `import numpy as np`
+- [x] Creating arrays using `np.array()`, `np.zeros()` and `np.ones()`
+- [x] Array generation using `np.arange()` and `np.linspace()`
+- [x] Array data types and `dtype`
+- [x] Array dimensions and shapes using `ndim` and `shape`
+- [x] 1D and 2D array indexing and slicing
+- [x] Reshaping arrays using `reshape()` and inferred dimensions with `-1`
+- [x] Vectorized arithmetic operations
+- [x] Broadcasting between compatible array shapes
+- [x] Aggregation using `sum()`, `mean()`, `max()`, `min()` and `std()`
+- [x] Axis-based aggregation (`axis=0` and `axis=1`)
+- [x] Data type conversion using `astype()`
+- [x] Array copies and views
+- [x] Shared memory using `np.shares_memory()`
+- [x] Boolean masking and filtering
+- [x] Conditional operations using `np.where()`
+
 ## In Progress
 
 ## Upcoming Learning
 
-- NumPy
 - Pandas
 - Data Analysis and Visualization
 - Statistics for Machine Learning

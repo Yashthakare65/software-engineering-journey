@@ -257,6 +257,38 @@ Build a practical Python OOP project combining the concepts learned so far.
 
 - NumPy — arrays, dimensions, indexing, slicing and basic operations.
 
+## 2026-12-23 — NumPy Fundamentals and Array Operations
+
+### Work Completed
+
+- Learned NumPy's purpose as a Python numerical-computing library and imported it with `import numpy as np`.
+- Created arrays using `np.array()`, `np.zeros()`, `np.ones()`, `np.arange()` and `np.linspace()`.
+- Studied `ndim`, `shape`, `dtype`, 1D/2D indexing and slicing.
+- Reshaped arrays using `reshape()` and inferred a dimension using `-1`.
+- Practiced vectorized arithmetic, broadcasting and aggregation.
+- Practiced row-wise and column-wise calculations using `axis`.
+- Converted data types using `astype()`.
+- Compared copies and views and checked shared memory using `np.shares_memory()`.
+- Practiced Boolean masks, filtering, combined conditions and `np.where()`.
+
+### Practical Work
+
+- Implemented student-mark analysis using 1D and 2D arrays.
+- Created and reshaped numerical arrays.
+- Applied vectorized addition and broadcasting.
+- Calculated overall, row-wise and column-wise means.
+- Practiced type conversion, copy/view behaviour and Boolean filtering.
+
+### Review Notes
+
+- Confirmed that modifying a view changes the original array because they share underlying data.
+- Subsequent filtering uses the current array values after a view mutation.
+
+### Next Session
+
+- Begin Pandas: Series, DataFrames and basic data handling.
+- Keep library-specific quick references in separate files under `Libraries/`, rather than expanding the core Python cheatsheet.
+
 ## Documentation Policy
 
 - Record meaningful learning sessions.
