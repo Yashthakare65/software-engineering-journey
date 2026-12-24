@@ -147,6 +147,16 @@
 - [x] Verified that the correct product information is displayed.
 - [x] Successfully tested adding a product to the cart through the Product Detail page.
 - [x] Verified that the Navbar cart count updates after adding a product.
+- [x] Created a dedicated Shop page (`Shop.jsx`) to fetch and display all products from the backend.
+- [x] Implemented client-side product search by name on the Shop page.
+- [x] Configured the `/shop` route in `App.jsx`.
+- [x] Created a Cart page (`Cart.jsx`) connected to the Redux cart state.
+- [x] Implemented cart product removal and quantity update interactions using Redux actions.
+- [x] Implemented cart total price calculation using JavaScript `reduce()`.
+- [x] Added navigation from the Cart page to the Shop and Checkout pages.
+- [x] Configured the `/cart` route in `App.jsx`.
+- [x] Created the `cart.css` stylesheet for Cart page styling.
+- [x] Updated root, frontend and backend npm scripts for development, production execution, building and database seeding.
 
 ## Current Status
 
@@ -178,6 +188,10 @@
 - Login and Register components implemented and connected with AuthContext.
 - Product Detail page implemented and successfully tested in the browser.
 - Add to Cart interaction tested, with the Navbar cart count updating successfully.
+- Shop page implemented with backend product fetching and client-side search.
+- Successfully tested Shop page product fetching and search functionality in the browser.
+- Cart page implemented with Redux integration, quantity updates, product removal and total price calculation.
+- Successfully tested Cart page quantity updates, product removal and total price calculation in the browser.
 
 ## Pending Work
 
@@ -206,10 +220,10 @@
 
 ### Frontend Development
 
-- [ ] Complete frontend components and pages.
+- [ ] Complete remaining frontend components and pages.
 - [ ] Complete Redux state management for the application.
-- [ ] Configure navigation for all application pages.
-- [ ] Implement authentication, product, cart, order and admin interfaces.
+- [ ] Configure navigation for remaining application pages.
+- [ ] Implement and integrate remaining authentication, order and admin interfaces.
 
 ### Future Architecture & Deployment Improvements
 

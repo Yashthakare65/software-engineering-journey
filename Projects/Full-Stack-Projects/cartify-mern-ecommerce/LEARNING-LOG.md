@@ -635,3 +635,91 @@
 - Implement cart quantity management and product removal.
 - Test complete registration and login workflows through the frontend.
 - Continue frontend development and API integration.
+
+---
+
+## 2026-12-24 — Cartify Frontend Development: Shop, Cart and Application Configuration
+
+**Project:** Cartify — MERN E-commerce
+
+### Work Completed
+
+1. Updated npm scripts in the root `package.json` to coordinate frontend and backend development, production execution, frontend building and database seeding.
+
+2. Updated frontend `package.json` scripts:
+   - `start` and `dev` to start the React development server.
+   - `build` to generate the production frontend build.
+   - Retained test and eject scripts.
+
+3. Updated backend `package.json` scripts:
+   - `start` to run the Express server using Node.js.
+   - `dev` to run the server using Nodemon.
+   - `seed` to execute the database seed script.
+
+4. Created `Shop.jsx`:
+   - Implemented product fetching from `/api/products` using `fetch()` and `useEffect()`.
+   - Added loading state using `useState()`.
+   - Implemented product search using a controlled input.
+   - Filtered products by name using JavaScript `filter()`.
+   - Displayed products using the reusable `ProductCard` component.
+   - Configured the `/shop` route in `App.jsx`.
+
+5. Created `Cart.jsx`:
+   - Retrieved cart items from Redux using `useSelector()`.
+   - Used `useDispatch()` to dispatch cart actions.
+   - Implemented product removal using `removeFromCart()`.
+   - Implemented quantity updates using `addToCart()`.
+   - Calculated the total cart price using JavaScript `reduce()`.
+   - Added navigation to the Shop and Checkout pages.
+   - Configured the `/cart` route in `App.jsx`.
+
+6. Created the `cart.css` stylesheet for Cart page styling.
+
+7. Tested Shop page functionality in the browser:
+   - Verified product fetching and display.
+   - Verified product search functionality.
+
+8. Tested Cart page functionality in the browser:
+   - Verified quantity increment and decrement.
+   - Verified product removal.
+   - Verified total price calculation.
+
+### Concepts Learned
+
+**NPM Scripts and Application Execution**
+
+- How root-level npm scripts coordinate frontend and backend processes.
+- Difference between `node index.js` and `nodemon index.js`.
+- Difference between development execution and production execution.
+- How npm scripts can invoke scripts defined in another package.
+
+**React Build and Deployment**
+
+- Difference between a React development server and a production build.
+- How Create React App generates optimized static files inside `frontend/build`.
+- Difference between building frontend files and serving those files.
+- How Express `express.static()` serves generated frontend files.
+- How Express can serve both React frontend content and backend API routes in a monolithic deployment.
+- Difference between monolithic deployment and separate frontend/backend deployments.
+- How React Router handles client-side navigation when Express serves the React application.
+
+**Shop and Cart Functionality**
+
+- Client-side product filtering using JavaScript `filter()`.
+- Controlled search inputs using React state.
+- Reading Redux state using `useSelector()`.
+- Updating Redux state using `useDispatch()`.
+- Updating existing cart products using the Redux `addToCart` action.
+- Removing cart products using Redux actions.
+- Calculating totals using JavaScript `reduce()`.
+
+### Important Observations
+
+- Shop and Cart pages have been implemented and their routes configured.
+- Cart quantity updates, product removal and total calculation are implemented.
+- Shop page product fetching and search functionality successfully tested in the browser.
+- Cart page quantity updates, product removal and total price calculation successfully tested in the browser.
+
+### Pending Work
+
+- Continue implementing the remaining frontend pages and features.
