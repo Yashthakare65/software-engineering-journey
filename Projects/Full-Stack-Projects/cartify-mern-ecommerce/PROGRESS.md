@@ -157,6 +157,17 @@
 - [x] Configured the `/cart` route in `App.jsx`.
 - [x] Created the `cart.css` stylesheet for Cart page styling.
 - [x] Updated root, frontend and backend npm scripts for development, production execution, building and database seeding.
+- [x] Created the Checkout page (`Checkout.jsx`) with a shipping address form and payment summary.
+- [x] Implemented Razorpay payment initialization, checkout handling and payment verification flow in the Checkout page.
+- [x] Implemented a Student Bypass Mode for placing test orders without completing Razorpay payment.
+- [x] Added the Razorpay Checkout SDK script to `frontend/public/index.html`.
+- [x] Configured the `/checkout` route in `App.jsx`.
+- [x] Created the OrderSuccess page (`OrderSuccess.jsx`) to display order completion information.
+- [x] Configured the `/ordersuccess` route in `App.jsx`.
+- [x] Created the Profile page (`Profile.jsx`) to display user information and order history.
+- [x] Integrated the Profile page with AuthContext and the authenticated user's orders API.
+- [x] Implemented logout functionality and handling for unauthorized order-history requests on the Profile page.
+- [x] Configured the `/profile` route in `App.jsx`.
 
 ## Current Status
 
@@ -192,6 +203,10 @@
 - Successfully tested Shop page product fetching and search functionality in the browser.
 - Cart page implemented with Redux integration, quantity updates, product removal and total price calculation.
 - Successfully tested Cart page quantity updates, product removal and total price calculation in the browser.
+- Checkout page implemented with shipping address form, payment summary and Razorpay integration.
+- Razorpay Checkout SDK added to the frontend HTML entry point.
+- OrderSuccess page implemented and its route configured.
+- Profile page implemented with user information, authenticated order history and logout functionality.
 
 ## Pending Work
 
@@ -223,6 +238,7 @@
 - [ ] Complete remaining frontend components and pages.
 - [ ] Complete Redux state management for the application.
 - [ ] Configure navigation for remaining application pages.
+- [ ] Checkout, payment, OrderSuccess and Profile browser testing remains pending.
 - [ ] Implement and integrate remaining authentication, order and admin interfaces.
 
 ### Future Architecture & Deployment Improvements

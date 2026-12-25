@@ -723,3 +723,128 @@
 ### Pending Work
 
 - Continue implementing the remaining frontend pages and features.
+
+---
+
+## 2026-12-25 — Cartify Frontend Development: Checkout, Payment, Order Success and Profile
+
+**Project:** Cartify — MERN E-commerce
+
+### Work Completed
+
+1. Created `Checkout.jsx`:
+   - Connected the component with AuthContext to access logged-in user information.
+   - Retrieved cart items from Redux using `useSelector()`.
+   - Used `useDispatch()` for cart operations.
+   - Managed shipping address information using `useState()`.
+   - Calculated the total payment amount using JavaScript `reduce()`.
+
+2. Implemented the checkout payment workflow:
+   - Created `handleSubmit()` to handle checkout form submission and check user authentication.
+   - Implemented `handlePayment()` to initiate Razorpay payment.
+   - Sent a request to `/api/payment/order` to create a Razorpay order through the backend.
+   - Configured Razorpay Checkout options using the order details returned by the backend.
+   - Implemented the Razorpay payment handler to receive payment response details.
+   - Sent payment information to `/api/payment/verify` for backend verification.
+   - Implemented order creation through `POST /api/orders` after successful payment verification.
+   - Passed cart items, total amount, shipping address and payment ID to the order API.
+   - Cleared the Redux cart and navigated to the order success page after successful order creation.
+
+3. Implemented Student Bypass Mode:
+   - Added an option to place a test order when Razorpay order initialization fails.
+   - Implemented a separate `bypassPayment()` function to save a test order without completing the Razorpay payment flow.
+
+4. Completed the Checkout page interface:
+   - Added controlled inputs for full name, street, city, postal code and country.
+   - Connected input values with the shipping address state.
+   - Added required-field validation using HTML `required`.
+   - Displayed the total amount to pay.
+   - Added the Pay Now form submission button.
+
+5. Integrated Razorpay Checkout SDK:
+   - Added the Razorpay Checkout script to `frontend/public/index.html`.
+   - Made the Razorpay Checkout SDK available through `window.Razorpay`.
+
+6. Created `OrderSuccess.jsx`:
+   - Implemented a payment/order success message.
+   - Added inline styling for the success page.
+   - Added a Continue Shopping link to `/shop`.
+   - Configured the `/ordersuccess` route in `App.jsx`.
+
+7. Created `Profile.jsx`:
+   - Integrated AuthContext to access user information and logout functionality.
+   - Implemented navigation to the Login page when the user is not authenticated.
+   - Added order and loading states using `useState()`.
+   - Retrieved the authenticated user's order history from `/api/orders/myorders`.
+   - Sent the JWT token through the Authorization header.
+   - Implemented handling for unauthorized responses and logout on HTTP 401.
+   - Added conditional rendering for loading, empty order history and available orders.
+   - Displayed order ID, order date, total amount and order status.
+   - Added order status badges with conditional styling.
+   - Added logout functionality.
+   - Configured the `/profile` route in `App.jsx`.
+
+### Concepts Learned
+
+**Checkout and Form Handling**
+
+- React controlled components.
+- Managing multiple form fields using a single state object.
+- Updating object state using the spread operator.
+- HTML form submission using `onSubmit`.
+- Preventing default form submission using `preventDefault()`.
+- Built-in HTML form validation using the `required` attribute.
+- Connecting form submission with asynchronous functions.
+
+**Razorpay Payment Integration**
+
+- Purpose of the Razorpay Checkout JavaScript SDK.
+- Loading an external JavaScript SDK through an HTML script tag.
+- Accessing globally available JavaScript objects using `window`.
+- Razorpay Checkout configuration options.
+- Difference between Razorpay Key ID and Key Secret.
+- Creating a Razorpay order through the backend.
+- Receiving payment response information through the Razorpay handler callback.
+- Sending payment details to the backend for verification.
+- Connecting payment verification with order creation.
+- Understanding the normal payment flow and the test bypass flow.
+
+**Order Management and Redux**
+
+- Connecting checkout data with the existing Order Management API.
+- Sending authenticated requests using JWT Bearer tokens.
+- Passing cart items, address and payment information to the order API.
+- Clearing Redux cart state after successful order creation.
+- Programmatic navigation after order placement.
+
+**Profile and Order History**
+
+- Accessing authentication information using `useContext()`.
+- Fetching authenticated user data using `fetch()` and `useEffect()`.
+- Sending JWT tokens through the Authorization header.
+- Handling HTTP response status using `res.ok` and `res.status`.
+- Handling unauthorized requests using HTTP 401.
+- Managing loading and order states using `useState()`.
+- Conditional rendering using nested ternary operators.
+- Rendering order lists using JavaScript `map()`.
+- Formatting dates using `Date` and `toLocaleDateString()`.
+- Formatting monetary values using `toFixed()`.
+- Conditional styling based on order status.
+
+### Important Observations
+
+- Checkout, OrderSuccess and Profile pages have been implemented and their routes configured.
+- Razorpay Checkout SDK has been added to the frontend.
+- The payment and order placement workflow has been implemented but requires end-to-end testing.
+- Student Bypass Mode is intended only for testing and must not be available in production.
+- Profile order-history retrieval and logout functionality require browser testing.
+
+### Pending Work
+
+- Test Checkout form submission and shipping address handling.
+- Test Razorpay order creation and payment verification.
+- Test order creation after successful payment.
+- Test the Student Bypass Mode.
+- Test OrderSuccess navigation after successful order placement.
+- Test Profile page order-history retrieval and logout functionality.
+- Continue implementing the remaining frontend pages and features.
