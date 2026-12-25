@@ -109,8 +109,29 @@ Build strong Python programming skills for practical software development, data 
 
 ## In Progress
 
+### 8. Pandas — Fundamentals (In Progress)
+
+- [x] Pandas purpose and import convention (`import pandas as pd`)
+- [x] Series and DataFrame fundamentals
+- [x] Creating Series and DataFrames from Python data
+- [x] Understanding default row indexes, custom row labels and column labels
+- [x] Inspecting DataFrames with `head()`, `tail()`, `shape`, `columns`, `index`, `dtypes` and `info()`
+- [x] Selecting one or multiple columns; understanding Series vs DataFrame results
+- [x] Label-based and positional selection with `loc[]` and `iloc[]`
+- [x] Boolean filtering using comparison conditions
+- [x] Combining filters with `&` and `|`, and membership filtering with `isin()` and `~`
+- [x] Adding, updating and deleting DataFrame columns
+- [x] Conditional cell updates using `loc[]`
+- [x] Sorting with `sort_values()`, including multiple sort columns
+- [x] Detecting and counting missing values with `isnull()` and `isnull().sum()`
+- [x] Filling missing numerical and categorical values with `fillna()`
+- [x] Grouping records with `groupby()` and aggregating with `mean()`, `max()`, `count()` and `agg()`
+- [ ] Practise removing rows with `dropna()`
+- [ ] Practise descriptive statistics with `describe()`
+
 ## Upcoming Learning
 
+- Complete Pandas: index management (`set_index()`, `reset_index()`, `rename()`), `apply()` / `map()` / `transform()` in more depth, combining DataFrames, duplicate handling, string operations, CSV/Excel/JSON I/O and practical dataset analysis
 - Pandas
 - Data Analysis and Visualization
 - Statistics for Machine Learning

@@ -289,6 +289,55 @@ Build a practical Python OOP project combining the concepts learned so far.
 - Begin Pandas: Series, DataFrames and basic data handling.
 - Keep library-specific quick references in separate files under `Libraries/`, rather than expanding the core Python cheatsheet.
 
+## 2026-12-25 — Pandas Fundamentals and DataFrame Operations
+
+### Work Completed
+
+- Introduced Pandas as a Python library for data manipulation and analysis; used the conventional import alias `import pandas as pd`.
+- Learned the two main Pandas data structures: Series (one-dimensional) and DataFrame (two-dimensional).
+- Created Series and DataFrames from Python lists and dictionaries.
+- Learned default row indexes, custom row labels and column labels.
+- Inspected DataFrames using `head()`, `tail()`, `shape`, `columns`, `index`, `dtypes` and `info()`; `describe()` was introduced for statistical summaries.
+- Selected individual and multiple columns and distinguished a Series from a one-column DataFrame.
+- Practised row and cell selection using label-based `loc[]` and positional `iloc[]`.
+- Learned Boolean filtering using comparison conditions, combined conditions with `&` and `|`, and membership filtering with `isin()` and `~`.
+- Added columns, updated values, performed conditional updates with `loc[]`, and removed columns with `drop()`.
+- Sorted DataFrames with `sort_values()`, including multiple sort keys and sort directions.
+- Detected missing values with `isnull()` and counted them with `isnull().sum()`.
+- Filled missing numerical values using a column mean and filled missing categorical values with a label using `fillna()`.
+- Grouped rows with `groupby()` and calculated statistics using `mean()`, `max()`, `count()` and `agg()`.
+
+### Practical Work
+
+- Built and inspected a student DataFrame from a dictionary.
+- Selected columns, rows and individual cells.
+- Filtered students by marks, city and combined conditions.
+- Added a result column, adjusted marks, updated a selected student's marks and removed a column.
+- Practised sorting by marks and city, including multi-column sorting.
+- Created a dataset with missing values, inspected missing-value counts and filled numerical and categorical fields.
+- Grouped student records by city and calculated average marks, maximum marks, student counts and multiple aggregations.
+
+### Review Notes
+
+- `loc[]` selects using row and column labels; `iloc[]` selects using integer positions.
+- A Boolean Series can select rows; `loc[condition, column]` identifies the exact cells to update.
+- `sort_values()` returns a new DataFrame unless its result is assigned or `inplace=True` is used.
+- `info()` prints structural information and returns `None`; it should not normally be wrapped in `print()`.
+- `groupby()` forms groups for aggregation; `.size()` counts rows, while `.count()` counts non-missing values in the selected column. `.size()` was introduced as a more direct row-count option.
+- Duplicate keys cannot be retained in a Python dictionary; a later occurrence replaces the earlier value.
+
+### Pending Practice
+
+- Practise removing rows with `dropna()`.
+- Practise statistical summaries with `describe()`.
+
+### Next Session
+
+- Continue Pandas with index management, including `set_index()`, `reset_index()` and `rename()`.
+- Study `apply()`, `map()` and `transform()` in more depth.
+- Learn to combine DataFrames, handle duplicates, use string operations, and read/write CSV, Excel and JSON data.
+- Complete a practical dataset-cleaning and analysis exercise.
+
 ## Documentation Policy
 
 - Record meaningful learning sessions.
