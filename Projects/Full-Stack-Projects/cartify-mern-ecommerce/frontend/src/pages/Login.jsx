@@ -35,6 +35,7 @@ const Login = () => {
           type="email"
           placeholder="Email"
           value={email}
+          autoComplete="email"
           onChange={(e) => setEmail(e.target.value)}
           required
         />
@@ -42,6 +43,7 @@ const Login = () => {
           type="password"
           placeholder="Password"
           value={password}
+          autoComplete="current-password"
           onChange={(e) => setPassword(e.target.value)}
           required
         />

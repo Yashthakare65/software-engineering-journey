@@ -45,6 +45,7 @@ const Register = () => {
           type="email"
           placeholder="Email"
           value={email}
+          autoComplete="email"
           onChange={(e) => setEmail(e.target.value)}
           required
         />
@@ -52,6 +53,7 @@ const Register = () => {
           type="password"
           placeholder="Password"
           value={password}
+          autoComplete="new-password"
           onChange={(e) => setPassword(e.target.value)}
           required
         />

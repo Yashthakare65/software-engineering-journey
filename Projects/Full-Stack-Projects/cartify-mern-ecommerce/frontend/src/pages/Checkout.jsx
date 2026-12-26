@@ -57,14 +57,19 @@ const Checkout = () => {
             body: JSON.stringify(response),
           });
           if (verifyRes.ok) {
+            const orderItems = cartItems.map((item) => ({
+              productId: item._id,
+              qty: item.qty,
+              price: item.price,
+            }));
             const saveOrderRes = await fetch("/api/orders", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${user.token}`,
               },
-              body: JSON.stringfy({
-                items: cartItems,
+              body: JSON.stringify({
+                items: orderItems,
                 totalAmount: totalPrice,
                 address,
                 paymentId: response.razorpay_payment_id,
@@ -97,6 +102,11 @@ const Checkout = () => {
   };
 
   const bypassPayment = async () => {
+    const orderItems = cartItems.map((item) => ({
+      productId: item._id,
+      qty: item.qty,
+      price: item.price,
+    }));
     const saveOrderRes = await fetch("/api/orders", {
       method: "POST",
       headers: {
@@ -104,7 +114,7 @@ const Checkout = () => {
         Authorization: `Bearer ${user.token}`,
       },
       body: JSON.stringify({
-        items: cartItems,
+        items: orderItems,
         totalAmount: totalPrice,
         address,
         paymentId: "bypass_txn_" + Date.now(),
