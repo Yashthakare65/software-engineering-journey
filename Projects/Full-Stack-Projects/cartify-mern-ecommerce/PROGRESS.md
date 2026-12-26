@@ -1,6 +1,6 @@
 # Cartify — MERN E-commerce Project
 
-**Status:** Backend Core Implemented and Tested; Frontend Development Started; Razorpay Payment Testing Pending
+**Status:** Core Backend and Frontend Implemented; Admin Panel Completed; Successfully Deployed on Render; Razorpay Live Payment Testing Pending
 
 ## Completed Work
 
@@ -169,6 +169,50 @@
 - [x] Implemented logout functionality and handling for unauthorized order-history requests on the Profile page.
 - [x] Configured the `/profile` route in `App.jsx`.
 
+### Admin Panel
+
+- [x] Created AdminDashboard page with admin-only access.
+- [x] Integrated the dashboard with the Analytics API.
+- [x] Displayed total users, products, orders and revenue.
+- [x] Added navigation to admin management pages.
+- [x] Created AdminUsers page to display registered users.
+- [x] Integrated AdminUsers with the admin-protected user listing API.
+- [x] Created AdminProducts page to display available products.
+- [x] Implemented product deletion from the admin panel.
+- [x] Added navigation for adding and editing products.
+- [x] Created AddProduct page with a product form.
+- [x] Integrated product creation with the backend API using FormData.
+- [x] Integrated product image upload with the existing Cloudinary workflow.
+- [x] Created EditProduct page to retrieve and update existing products.
+- [x] Implemented optional product image replacement.
+- [x] Created AdminOrders page to display all orders.
+- [x] Implemented order status updates from the admin panel.
+- [x] Corrected frontend order-user field access to match the backend response.
+- [x] Corrected order status values to match the backend enum.
+- [x] Successfully tested admin dashboard and management workflows in the browser.
+
+### Checkout and Order Testing
+
+- [x] Tested checkout and order placement using Student Bypass Mode.
+- [x] Identified and fixed an order validation error caused by the frontend sending `_id` instead of the backend-required `productId` field.
+- [x] Mapped frontend cart items into the backend order item structure.
+- [x] Verified successful order creation.
+- [x] Verified cart clearing after successful order placement.
+- [x] Verified navigation to the OrderSuccess page.
+- [x] Verified order history retrieval through the Profile page.
+- [x] Tested admin order status updates using lowercase enum values.
+
+### Production Deployment — Render
+
+- [x] Prepared Cartify for a single-service monolithic deployment.
+- [x] Configured Render Root Directory for the Cartify project.
+- [x] Configured the production build command to install root and backend dependencies and build the React frontend.
+- [x] Configured the production start command to start the Express backend.
+- [x] Added production environment variables in Render.
+- [x] Identified and fixed a filename casing issue that caused the React build to fail on Linux.
+- [x] Updated the Express frontend fallback route to use `app.use()` for Express 5 compatibility.
+- [x] Successfully deployed Cartify on Render.
+
 ## Current Status
 
 - Backend initialization and MongoDB Atlas connection completed.
@@ -207,6 +251,15 @@
 - Razorpay Checkout SDK added to the frontend HTML entry point.
 - OrderSuccess page implemented and its route configured.
 - Profile page implemented with user information, authenticated order history and logout functionality.
+- Admin dashboard and admin management pages implemented and tested.
+- Admin user, product and order management workflows completed.
+- Checkout and Student Bypass Mode tested successfully.
+- Order creation validation issue resolved by mapping cart items to the backend order schema.
+- Order history and admin order status updates verified.
+- Cartify successfully deployed as a single-service monolithic application on Render.
+- Express serves the React production build and handles backend API routes.
+- Production deployment build and startup issues resolved.
+- Razorpay live payment integration remains pending valid credentials and end-to-end testing.
 
 ## Pending Work
 
@@ -233,14 +286,6 @@
 - [ ] Improve invalid MongoDB ObjectId error handling.
 - [ ] Test additional authentication and authorization scenarios.
 
-### Frontend Development
-
-- [ ] Complete remaining frontend components and pages.
-- [ ] Complete Redux state management for the application.
-- [ ] Configure navigation for remaining application pages.
-- [ ] Checkout, payment, OrderSuccess and Profile browser testing remains pending.
-- [ ] Implement and integrate remaining authentication, order and admin interfaces.
-
 ### Future Architecture & Deployment Improvements
 
 - [ ] **Migrate from monolithic deployment to separate frontend and backend deployments.**
@@ -249,14 +294,16 @@
   - Configure production API URLs, CORS and environment variables.
   - Test frontend-backend communication after migration.
 
-### Remaining Development
+## Remaining Development
 
-- [ ] Complete frontend development.
-- [ ] Complete frontend-backend integration.
-- [ ] Complete project testing.
-- [ ] Deploy the application.
-- [ ] Perform final project review and improvements.
+- [ ] Complete registration OTP verification.
+- [ ] Configure Razorpay credentials and test actual payment processing.
+- [ ] Disable Student Bypass Mode in production.
+- [ ] Perform comprehensive production testing.
+- [ ] Improve frontend UI and responsiveness.
+- [ ] Complete backend validation and error-handling improvements.
+- [ ] Perform final security and performance review.
 
 ## Next Step
 
-**Continue frontend development and integrate the React application with the existing backend APIs.**
+**Perform comprehensive production testing of Cartify and continue improving payment integration, security and application reliability.**
