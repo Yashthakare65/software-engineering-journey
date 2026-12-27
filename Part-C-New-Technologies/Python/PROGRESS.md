@@ -126,13 +126,19 @@ Build strong Python programming skills for practical software development, data 
 - [x] Detecting and counting missing values with `isnull()` and `isnull().sum()`
 - [x] Filling missing numerical and categorical values with `fillna()`
 - [x] Grouping records with `groupby()` and aggregating with `mean()`, `max()`, `count()` and `agg()`
+- [x] Counting rows in groups with `groupby().size()`
+- [x] Setting a column as the index with `set_index()`
+- [x] Restoring the index with `reset_index()`
+- [x] Renaming columns and index labels with `rename()`
+- [x] Mapping Series values with `map()` and a dictionary
+- [x] Applying a custom function to Series values with `apply()`
+- [x] Creating group-level features aligned to original rows with `groupby().transform()`
 - [ ] Practise removing rows with `dropna()`
 - [ ] Practise descriptive statistics with `describe()`
 
 ## Upcoming Learning
 
-- Complete Pandas: index management (`set_index()`, `reset_index()`, `rename()`), `apply()` / `map()` / `transform()` in more depth, combining DataFrames, duplicate handling, string operations, CSV/Excel/JSON I/O and practical dataset analysis
-- Pandas
+- Complete Pandas: combining DataFrames (`concat()`, `merge()` and `join()`), duplicate handling, string operations, CSV/Excel/JSON input and output, and practical dataset cleaning and analysis
 - Data Analysis and Visualization
 - Statistics for Machine Learning
 - Scikit-learn

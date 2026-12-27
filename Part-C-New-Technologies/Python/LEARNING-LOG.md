@@ -338,6 +338,49 @@ Build a practical Python OOP project combining the concepts learned so far.
 - Learn to combine DataFrames, handle duplicates, use string operations, and read/write CSV, Excel and JSON data.
 - Complete a practical dataset-cleaning and analysis exercise.
 
+---
+
+## 2026-12-27 — Pandas Index Management and Data Transformations
+
+### Work Completed
+
+- Practised index management using `set_index()`, `reset_index()` and `rename()`.
+- Set an employee ID column as the DataFrame index and retrieved a record using `loc[]`.
+- Renamed DataFrame columns and selected index labels.
+- Learned the difference between restoring an index as a column and discarding the old index with `reset_index(drop=True)`.
+- Learned how `map()` transforms Series values using a dictionary or function.
+- Used `apply()` with a custom function to calculate an employee bonus.
+- Learned how `transform()` works with `groupby()` and preserves the original number and order of rows.
+- Compared `groupby().mean()` (one result per group) with `groupby().transform("mean")` (a group-level result aligned to every original row).
+
+### Practical Work
+
+- Created an employee DataFrame and set `EmployeeID` as its index.
+- Retrieved employee 103 using `loc[]`.
+- Renamed `Name` and `Salary` columns and changed selected index labels.
+- Reset the index to restore `EmployeeID` as a regular column.
+- Used `map()` to convert department codes into descriptive department names.
+- Used `apply()` to calculate a 10% bonus for each employee.
+- Used `groupby("Department")["Salary"].transform("mean")` to add each employee's department-average salary.
+
+### Important Concepts and Review Notes
+
+- `set_index()` uses an existing column as the row index; by default it returns a new DataFrame.
+- `reset_index()` restores the old index as a column; `reset_index(drop=True)` discards the old index.
+- `rename(columns={...})` renames columns, while `rename(index={...})` renames index labels.
+- `map()` is useful for mapping individual Series values. Dictionary keys that do not match a value produce missing results.
+- `apply()` can run a custom function on Series values; DataFrame `apply()` can operate along rows or columns.
+- `groupby().agg()` / `groupby().mean()` reduce each group to summary results, while `groupby().transform()` returns results aligned with the original rows.
+
+### Next Session
+
+- Continue Pandas with combining DataFrames using `concat()`, `merge()` and `join()`.
+- Learn duplicate detection/removal and string operations.
+- Learn reading and writing CSV, Excel and JSON files.
+- Complete an end-to-end dataset cleaning and analysis exercise.
+
+---
+
 ## Documentation Policy
 
 - Record meaningful learning sessions.

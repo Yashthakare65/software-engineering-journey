@@ -323,7 +323,142 @@ df.groupby("City")["Marks"].agg(["mean", "max", "min", "count"])
 
 ---
 
-## 12. Common Pandas Reminders
+## 12. Index Management
+
+### Set a column as the index
+
+```python
+# Make EmployeeID the row index
+employees = employees.set_index("EmployeeID")
+
+# Retrieve a row using its index label
+employees.loc[103]
+employees.loc[103, "Salary"]
+```
+
+`set_index()` returns a new DataFrame by default. Assign the result or use `inplace=True` to modify the existing DataFrame.
+
+### Reset the index
+
+```python
+# Restore the old index as a regular column
+employees = employees.reset_index()
+
+# Reset the index and discard old index values
+employees = employees.reset_index(drop=True)
+```
+
+### Rename columns and index labels
+
+```python
+employees = employees.rename(columns={
+    "Name": "EmployeeName",
+    "Salary": "MonthlySalary"
+})
+
+employees = employees.rename(index={
+    101: "EMP101",
+    102: "EMP102"
+})
+```
+
+- `rename(columns={...})` renames column labels.
+- `rename(index={...})` renames row index labels.
+- `rename()` returns a new DataFrame by default.
+
+---
+
+## 13. map(), apply() and transform()
+
+### map() — map individual Series values
+
+Use a dictionary to replace or translate values in a Series:
+
+```python
+department_names = {
+    "IT": "Information Technology",
+    "HR": "Human Resources",
+    "Finance": "Finance Department"
+}
+
+employees["DepartmentName"] = employees["Department"].map(
+    department_names
+)
+```
+
+A function can also be used:
+
+```python
+employees["NameLength"] = employees["Name"].map(len)
+```
+
+**Note:** When a dictionary is used, values without a matching key become missing values (`NaN`).
+
+### apply() — apply a custom function
+
+For a Series:
+
+```python
+# Calculate a 10% bonus
+employees["Bonus"] = employees["Salary"].apply(
+    lambda salary: salary * 0.10
+)
+```
+
+A named function works too:
+
+```python
+def calculate_bonus(salary):
+    return salary * 0.10
+
+employees["Bonus"] = employees["Salary"].apply(calculate_bonus)
+```
+
+For a DataFrame, `apply()` can work along columns or rows:
+
+```python
+employees[["Salary"]].apply(lambda column: column.max(), axis=0)
+```
+
+- `axis=0`: apply the function to each column.
+- `axis=1`: apply the function to each row.
+
+### transform() — return a result aligned with the original rows
+
+A common use is adding a group-level statistic to every row in that group:
+
+```python
+employees["DepartmentAverage"] = (
+    employees.groupby("Department")["Salary"].transform("mean")
+)
+```
+
+This places the department's average salary beside every employee in that department.
+
+### groupby().mean() vs groupby().transform("mean")
+
+```python
+# One result for each department
+employees.groupby("Department")["Salary"].mean()
+
+# One result aligned with each original employee row
+employees.groupby("Department")["Salary"].transform("mean")
+```
+
+| Operation                     | Result shape                                      |
+| ----------------------------- | ------------------------------------------------- |
+| `groupby().mean()`            | One result per group                              |
+| `groupby().transform("mean")` | Same number of rows as the original selected data |
+
+**Remember:**
+
+- `map()` is designed for mapping values in a Series.
+- `apply()` applies a function to Series values or DataFrame rows/columns.
+- `transform()` produces transformed results aligned to the original index, making it useful for adding group-level features without reducing the dataset.
+
+---
+
+## 14. Common Pandas Reminders
 
 - `df["Name"]` returns a Series; `df[["Name"]]` returns a DataFrame.
 - `loc[]` uses labels; `iloc[]` uses integer positions.
@@ -337,12 +472,12 @@ df.groupby("City")["Marks"].agg(["mean", "max", "min", "count"])
 
 ---
 
-## 13. Next Pandas Topics
+## 15. Remaining Pandas Topics
 
 Not covered yet — add notes as these topics are learned:
 
-- Index management: `set_index()`, `reset_index()` and `rename()`.
-- `apply()`, `map()` and `transform()` in more depth.
+- Removing missing rows with `dropna()` in a practical exercise.
+- Descriptive statistics with `describe()`.
 - Combining DataFrames: `concat()`, `merge()` and `join()`.
 - Duplicate detection and removal: `duplicated()` and `drop_duplicates()`.
 - String operations using `.str`.
