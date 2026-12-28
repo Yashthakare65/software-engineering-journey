@@ -1,6 +1,6 @@
 # Cartify — MERN E-commerce Project
 
-**Status:** Core Backend and Frontend Implemented; Admin Panel Completed; Successfully Deployed on Render; Razorpay Live Payment Testing Pending
+**Status:** Core Backend and Frontend Implemented; Admin Panel Completed; Deployed on Render; Razorpay Test Mode Integrated; Payment Security Testing in Progress
 
 ## Completed Work
 
@@ -86,6 +86,15 @@
 - [x] Implemented Razorpay order creation controller.
 - [x] Prepared payment order options with INR currency, amount conversion and a random receipt ID.
 - [x] Implemented payment verification controller using HMAC SHA256 signature generation and comparison.
+- [x] Integrated Razorpay Test Mode with the frontend checkout workflow.
+- [x] Removed Student Bypass Mode from the checkout workflow.
+- [x] Protected payment order creation and payment verification routes using JWT authentication.
+- [x] Added server-side product price and quantity validation.
+- [x] Calculated payment amounts using database product prices instead of frontend-submitted prices.
+- [x] Validated Razorpay payment amount, currency, order ID and captured status during order creation.
+- [x] Added duplicate payment protection using a unique sparse MongoDB index on `paymentId`.
+- [x] Added handling for invalid or unavailable Razorpay payment IDs.
+- [x] Tested successful, failed and cancelled Razorpay Test Mode payments.
 
 ### Analytics
 
@@ -201,6 +210,16 @@
 - [x] Verified navigation to the OrderSuccess page.
 - [x] Verified order history retrieval through the Profile page.
 - [x] Tested admin order status updates using lowercase enum values.
+- [x] Verified successful payment, order creation, cart clearing and order history.
+- [x] Verified failed and cancelled payments do not create orders or clear the cart.
+- [x] Verified unauthenticated requests to payment and order creation APIs are rejected.
+- [x] Tested invalid product IDs and non-existent products.
+- [x] Tested zero, negative and decimal quantities.
+- [x] Tested payment amount tampering.
+- [x] Tested duplicate payment submission.
+- [x] Tested invalid Razorpay payment ID handling.
+- [x] Tested Razorpay payment and order ID mismatch.
+- [x] Tested currency validation.
 
 ### Production Deployment — Render
 
@@ -271,9 +290,9 @@
 
 ### Payment Integration — Razorpay
 
-- [ ] Test payment order creation API.
-- [ ] Test payment verification API.
-- [ ] Integrate payment processing with the order creation workflow.
+- [x] Test payment order creation API.
+- [x] Test payment verification API.
+- [x] Integrate payment processing with the order creation workflow.
 - [ ] Test the complete payment workflow.
 
 ### Future Backend Improvements
@@ -298,7 +317,7 @@
 
 - [ ] Complete registration OTP verification.
 - [ ] Configure Razorpay credentials and test actual payment processing.
-- [ ] Disable Student Bypass Mode in production.
+- [x] Disable Student Bypass Mode in production.
 - [ ] Perform comprehensive production testing.
 - [ ] Improve frontend UI and responsiveness.
 - [ ] Complete backend validation and error-handling improvements.
