@@ -27,13 +27,21 @@ const Checkout = () => {
     try {
       const orderRes = await fetch("/api/payment/order", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: totalPrice }),
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${user.token}`,
+        },
+        body: JSON.stringify({
+          items: cartItems.map((item) => ({
+            productId: item._id,
+            qty: item.qty,
+          })),
+        }),
       });
       const orderData = await orderRes.json();
+
       if (!orderRes.ok) {
-        const errorData = await orderRes.json();
-        alert(errorData.message || "Payment initialization failed");
+        alert(orderData.message || "Payment initialization failed");
         return;
       }
       const options = {
@@ -46,15 +54,13 @@ const Checkout = () => {
         handler: async function (response) {
           const verifyRes = await fetch("/api/payment/verify", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${user.token}`,
+            },
             body: JSON.stringify(response),
           });
           if (verifyRes.ok) {
-            const orderItems = cartItems.map((item) => ({
-              productId: item._id,
-              qty: item.qty,
-              price: item.price,
-            }));
             const saveOrderRes = await fetch("/api/orders", {
               method: "POST",
               headers: {
@@ -62,10 +68,13 @@ const Checkout = () => {
                 Authorization: `Bearer ${user.token}`,
               },
               body: JSON.stringify({
-                items: orderItems,
-                totalAmount: totalPrice,
+                items: cartItems.map((item) => ({
+                  productId: item._id,
+                  qty: item.qty,
+                })),
                 address,
                 paymentId: response.razorpay_payment_id,
+                razorpayOrderId: response.razorpay_order_id,
               }),
             });
             if (saveOrderRes.ok) {
