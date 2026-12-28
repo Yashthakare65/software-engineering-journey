@@ -458,7 +458,420 @@ employees.groupby("Department")["Salary"].transform("mean")
 
 ---
 
-## 14. Common Pandas Reminders
+## 14. Combining DataFrames
+
+### concat() — concatenate DataFrames
+
+`pd.concat()` combines DataFrames along rows or columns.
+
+#### Vertical concatenation (`axis=0`)
+
+```python
+all_employees = pd.concat(
+    [employees_1, employees_2],
+    axis=0,
+    ignore_index=True
+)
+```
+
+- `axis=0` stacks DataFrames vertically (adds rows).
+- `ignore_index=True` creates a new sequential index for the combined result.
+- Without `ignore_index=True`, the original index labels are retained and may be duplicated.
+
+#### Horizontal concatenation (`axis=1`)
+
+```python
+combined = pd.concat(
+    [employee_names, employee_salaries],
+    axis=1
+)
+```
+
+- `axis=1` combines DataFrames side by side (adds columns).
+- Rows are aligned using their index labels.
+- If indexes do not match, missing values (`NaN`) can appear in the result.
+
+### merge() — combine using common key columns
+
+`pd.merge()` combines records using matching values in one or more key columns. It is similar to SQL JOIN.
+
+```python
+result = pd.merge(
+    employees,
+    departments,
+    on="DepartmentID",
+    how="inner"
+)
+```
+
+The `on` parameter specifies the shared key column.
+
+#### Types of merge
+
+```python
+# Keep only matching keys
+pd.merge(employees, departments, on="DepartmentID", how="inner")
+
+# Keep every row from the left DataFrame
+pd.merge(employees, departments, on="DepartmentID", how="left")
+
+# Keep every row from the right DataFrame
+pd.merge(employees, departments, on="DepartmentID", how="right")
+
+# Keep all keys from both DataFrames
+pd.merge(employees, departments, on="DepartmentID", how="outer")
+```
+
+| `how` value | Behaviour                                  |
+| ----------- | ------------------------------------------ |
+| `"inner"`   | Keep only matching key values              |
+| `"left"`    | Keep all left rows and matching right rows |
+| `"right"`   | Keep all right rows and matching left rows |
+| `"outer"`   | Keep all rows/keys from both DataFrames    |
+
+Unmatched fields are represented by missing values (`NaN`).
+
+When key columns have different names:
+
+```python
+pd.merge(
+    employees,
+    departments,
+    left_on="DepartmentID",
+    right_on="ID",
+    how="inner"
+)
+```
+
+### join() — combine primarily using indexes
+
+`DataFrame.join()` is convenient when the DataFrames use matching index labels.
+
+```python
+employee_names = employee_names.set_index("EmployeeID")
+employee_salaries = employee_salaries.set_index("EmployeeID")
+
+employee_info = employee_names.join(employee_salaries)
+```
+
+- By default, `join()` performs a left join using the index.
+- The `how` parameter can select `"left"`, `"right"`, `"inner"` or `"outer"`.
+
+```python
+employee_info = employee_names.join(
+    employee_salaries,
+    how="outer"
+)
+```
+
+### concat() vs merge() vs join()
+
+| Method     | Main purpose                    | Typical alignment              |
+| ---------- | ------------------------------- | ------------------------------ |
+| `concat()` | Stack or combine DataFrames     | Selected axis and index labels |
+| `merge()`  | Combine related records         | Common key columns             |
+| `join()`   | Combine DataFrames conveniently | Index labels by default        |
+
+**Remember:** `merge()` is the closest equivalent to a relational SQL JOIN. `concat()` is for concatenating/alignment, not a substitute for a key-based relational join.
+
+---
+
+## 15. Duplicate Detection and Removal
+
+Duplicate rows or repeated identifiers can occur in real-world datasets.
+
+### Detect duplicate rows with duplicated()
+
+```python
+customers.duplicated()
+```
+
+Returns a Boolean Series. By default, the first occurrence is marked `False`; later duplicate occurrences are marked `True`.
+
+```python
+# Display completely duplicated rows
+customers[customers.duplicated()]
+
+# Count completely duplicated rows
+customers.duplicated().sum()
+```
+
+### Detect duplicates using selected columns
+
+```python
+# Check duplicates using CustomerID only
+customers.duplicated(subset=["CustomerID"])
+
+# Check duplicates using a combination of columns
+customers.duplicated(subset=["Name", "City"])
+```
+
+### Remove duplicates with drop_duplicates()
+
+```python
+# Remove completely duplicated rows
+cleaned_customers = customers.drop_duplicates()
+
+# Remove duplicate CustomerID values, keeping the first record
+cleaned_customers = customers.drop_duplicates(
+    subset=["CustomerID"],
+    keep="first"
+)
+```
+
+### Control which occurrence is retained
+
+| `keep` value | Behaviour                                    |
+| ------------ | -------------------------------------------- |
+| `"first"`    | Keep the first occurrence (default)          |
+| `"last"`     | Keep the last occurrence                     |
+| `False`      | Remove every occurrence of duplicated values |
+
+```python
+# Keep the last record for each CustomerID
+customers.drop_duplicates(
+    subset=["CustomerID"],
+    keep="last"
+)
+
+# Remove every row whose CustomerID is duplicated
+customers.drop_duplicates(
+    subset=["CustomerID"],
+    keep=False
+)
+```
+
+**Important data-quality note:** If an identifier such as `CustomerID` is meant to be unique, check duplicates using that key. However, do not automatically delete conflicting records without investigation. They may contain updated or inconsistent information that needs reconciliation.
+
+---
+
+## 16. String Operations with .str
+
+The `.str` accessor applies string operations to values across a Pandas Series.
+
+Example:
+
+```python
+users = pd.DataFrame({
+    "Name": [" yash ", "PRIYA", "Amit ", " sneha "],
+    "City": ["amravati", "NAGPUR", "pune", "MUMBAI"]
+})
+```
+
+### Change letter case
+
+```python
+users["Name"].str.lower()       # Lowercase
+users["Name"].str.upper()       # Uppercase
+users["Name"].str.title()       # Title Case
+users["Name"].str.capitalize()  # First character uppercase
+```
+
+### Remove whitespace
+
+```python
+users["Name"] = users["Name"].str.strip()   # Both ends
+users["Name"].str.lstrip()                  # Leading whitespace
+users["Name"].str.rstrip()                  # Trailing whitespace
+```
+
+### Replace text
+
+```python
+users["City"] = users["City"].str.replace(
+    "amravati",
+    "Amravati",
+    case=False
+)
+```
+
+### Search within strings
+
+```python
+# Boolean Series: does each name contain "ya"?
+users["Name"].str.contains("ya", case=False)
+
+# Filter complete rows whose names contain "ya"
+users[users["Name"].str.contains("ya", case=False)]
+```
+
+### Check the beginning or end of strings
+
+```python
+users["Name"].str.startswith("S")
+users["Name"].str.endswith("a")
+```
+
+Filter matching rows:
+
+```python
+users[users["Name"].str.startswith("S")]
+```
+
+### String length
+
+```python
+users["Name"].str.len()
+```
+
+**NLP reminder:** Normalizing whitespace and case can be useful, but do not automatically remove punctuation, emojis, repeated characters or other text signals from toxicity-detection data. Their usefulness depends on the task and model.
+
+---
+
+## 17. Reading and Writing Files
+
+Pandas can load data from files into DataFrames and export DataFrames back to files.
+
+### CSV files
+
+CSV (Comma-Separated Values) is a plain-text format commonly used for tabular datasets.
+
+#### Read and write
+
+```python
+df = pd.read_csv("employees.csv")
+
+df.to_csv("employees_output.csv", index=False)
+```
+
+`index=False` prevents the DataFrame row index from being written as an extra column.
+
+#### Useful read_csv() parameters
+
+```python
+# Load only selected columns
+df = pd.read_csv(
+    "employees.csv",
+    usecols=["Name", "Salary"]
+)
+
+# Use a column as the DataFrame index
+df = pd.read_csv(
+    "employees.csv",
+    index_col="EmployeeID"
+)
+
+# Read a limited number of rows
+df = pd.read_csv("employees.csv", nrows=10)
+
+# Use a different delimiter
+df = pd.read_csv("employees.csv", sep=";")
+
+# Treat selected markers as missing values
+df = pd.read_csv(
+    "employees.csv",
+    na_values=["Unknown", "NA", "-"]
+)
+```
+
+### Excel files
+
+For `.xlsx` files, Pandas commonly uses the `openpyxl` engine.
+
+Install it when needed:
+
+```bash
+pip install openpyxl
+```
+
+#### Read and write Excel
+
+```python
+df = pd.read_excel("employees.xlsx")
+
+# Read a specific worksheet
+df = pd.read_excel(
+    "company.xlsx",
+    sheet_name="Employees"
+)
+
+# Read selected columns
+df = pd.read_excel(
+    "employees.xlsx",
+    usecols=["Name", "Salary"]
+)
+
+# Export a DataFrame
+df.to_excel(
+    "employees_output.xlsx",
+    sheet_name="Employees",
+    index=False
+)
+```
+
+#### Write multiple DataFrames to one workbook
+
+```python
+with pd.ExcelWriter("company.xlsx") as writer:
+    employees.to_excel(
+        writer,
+        sheet_name="Employees",
+        index=False
+    )
+
+    departments.to_excel(
+        writer,
+        sheet_name="Departments",
+        index=False
+    )
+```
+
+The `with` block ensures the writer is closed and the workbook is saved after writing.
+
+### JSON files
+
+JSON (JavaScript Object Notation) can represent structured records and nested data.
+
+#### Read and write JSON
+
+```python
+df = pd.read_json(
+    "employees.json",
+    orient="records"
+)
+
+df.to_json(
+    "employees_output.json",
+    orient="records",
+    indent=4
+)
+```
+
+With `orient="records"`, each DataFrame row becomes a JSON object in an array.
+
+Example:
+
+```json
+[
+  { "Name": "Rahul", "Salary": 45000 },
+  { "Name": "Priya", "Salary": 38000 }
+]
+```
+
+### Format comparison
+
+| Format | Read              | Write           | Typical use                     |
+| ------ | ----------------- | --------------- | ------------------------------- |
+| CSV    | `pd.read_csv()`   | `df.to_csv()`   | Tabular datasets and ML data    |
+| Excel  | `pd.read_excel()` | `df.to_excel()` | Workbooks and reports           |
+| JSON   | `pd.read_json()`  | `df.to_json()`  | Structured records and API data |
+
+### Validate a file round trip
+
+```python
+# Compare dimensions
+print(original_df.shape)
+print(loaded_df.shape)
+
+# Compare values, labels and corresponding data types
+print(original_df.equals(loaded_df))
+```
+
+Matching shapes alone do not guarantee identical data.
+
+---
+
+## 18. Common Pandas Reminders
 
 - `df["Name"]` returns a Series; `df[["Name"]]` returns a DataFrame.
 - `loc[]` uses labels; `iloc[]` uses integer positions.
@@ -469,17 +882,26 @@ employees.groupby("Department")["Salary"].transform("mean")
 - `drop()` also returns a new DataFrame by default.
 - `.size()` counts rows; `.count()` counts non-missing values.
 - `groupby()` creates groups for analysis; an aggregation such as `mean()` or `agg()` computes the result.
+- `concat()` combines DataFrames along rows (`axis=0`) or columns (`axis=1`).
+- `merge()` combines DataFrames using common keys; `how` controls the join type.
+- `join()` combines DataFrames using index labels by default.
+- Use `duplicated(subset=[...])` to check duplicates based on selected columns.
+- `drop_duplicates(keep="last")` keeps the last occurrence; `keep=False` removes all occurrences of duplicated values.
+- Use `.str` for vectorized string operations on a Series.
+- `to_csv()` and `to_excel()` include the index by default; use `index=False` to exclude it.
+- `usecols` selects columns while reading; `index_col` sets the index while reading.
+- `ExcelWriter` allows multiple DataFrames to be saved in separate worksheets.
+- `orient="records"` represents DataFrame rows as JSON objects.
+- Matching DataFrame shapes do not guarantee identical data; use `DataFrame.equals()` for comparison.
 
 ---
 
-## 15. Remaining Pandas Topics
+## 19. Remaining Pandas Topics
 
 Not covered yet — add notes as these topics are learned:
 
-- Removing missing rows with `dropna()` in a practical exercise.
+- Practical removal of missing rows with `dropna()`.
 - Descriptive statistics with `describe()`.
-- Combining DataFrames: `concat()`, `merge()` and `join()`.
-- Duplicate detection and removal: `duplicated()` and `drop_duplicates()`.
-- String operations using `.str`.
-- Reading and writing CSV, Excel and JSON files.
-- Practical end-to-end dataset cleaning and analysis.
+- End-to-end dataset cleaning and analysis exercise.
+
+---

@@ -381,6 +381,83 @@ Build a practical Python OOP project combining the concepts learned so far.
 
 ---
 
+## 2026-12-28 — Pandas Combining, Data Cleaning and File Handling
+
+### Work Completed
+
+#### Combining DataFrames
+
+- Learned vertical and horizontal concatenation using `pd.concat()` and the `axis` parameter.
+- Used `ignore_index=True` to generate a fresh index after vertical concatenation.
+- Learned to combine related DataFrames using `pd.merge()` and a common key with the `on` parameter.
+- Compared inner and left joins and observed how unmatched records are handled.
+- Learned index-based DataFrame combination using `DataFrame.join()` and understood its default left-join behaviour.
+- Compared the purposes of `concat()`, `merge()` and `join()`.
+
+#### Duplicate Handling
+
+- Detected duplicate rows using `duplicated()`.
+- Counted duplicate rows with `duplicated().sum()`.
+- Checked duplicates using selected key columns through `subset`.
+- Removed duplicates using `drop_duplicates()`.
+- Compared `keep="first"`, `keep="last"` and `keep=False`.
+- Discussed why a unique identifier such as `CustomerID` is often the right key for detecting duplicate customer records, while checking all columns can miss repeated identities with conflicting details.
+
+#### String Operations
+
+- Used the Pandas `.str` accessor to process string values across a Series.
+- Practised `strip()`, `lower()`, `upper()`, `title()`, `contains()` and `startswith()`.
+- Combined string matching with DataFrame filtering.
+- Discussed careful text normalization for NLP: whitespace and case can be normalized, but punctuation, emojis and other signals should not be removed without considering the task.
+
+#### Reading and Writing Files
+
+- Exported DataFrames to CSV using `to_csv()` and `index=False`.
+- Loaded CSV files using `read_csv()` and inspected the results with `head()`, `shape` and `dtypes`.
+- Loaded selected CSV columns using `usecols` and selected an index column using `index_col`.
+- Applied a 10% salary increase and exported the updated dataset to a separate CSV file.
+- Read and wrote Excel files using `read_excel()` and `to_excel()`.
+- Loaded selected Excel columns with `usecols`.
+- Wrote multiple DataFrames to separate worksheets in one workbook using `pd.ExcelWriter()` and read worksheets back using `sheet_name`.
+- Read and wrote JSON data using `read_json()` and `to_json()` with `orient="records"` and `indent=4`.
+- Compared the shapes of the original and reloaded DataFrames and discussed `DataFrame.equals()` for stronger equality validation.
+
+### Practical Work
+
+- Vertically concatenated employee DataFrames using `pd.concat(..., axis=0, ignore_index=True)`.
+- Performed inner and left joins between employee and department DataFrames using `pd.merge()`.
+- Joined employee-name and salary DataFrames using their shared `EmployeeID` index.
+- Detected complete duplicate rows and duplicate customer IDs, then removed duplicates using different `keep` options.
+- Cleaned names and city strings, searched names using `.str.contains()` and filtered names using `.str.startswith()`.
+- Created, exported, reloaded and inspected employee data in CSV format.
+- Increased employee salaries by 10% and saved the transformed records to a new CSV file.
+- Created an Excel workbook with separate `Employees` and `Department` worksheets and loaded both worksheets back into DataFrames.
+- Exported employee records to JSON, loaded them back into a DataFrame and compared the resulting shape.
+
+### Important Concepts and Review Notes
+
+- `concat()` combines DataFrames along rows (`axis=0`) or columns (`axis=1`); concatenation aligns data by index labels.
+- `ignore_index=True` creates a new sequential index for the concatenated result.
+- `merge()` combines records using matching key columns; `how` controls `inner`, `left`, `right` or `outer` join behaviour.
+- `join()` is convenient for combining DataFrames by index and uses a left join by default.
+- `duplicated(subset=[...])` checks duplicates using selected columns; `drop_duplicates()` removes duplicates according to the same selection.
+- `keep="last"` retains the last occurrence; `keep=False` removes every row belonging to a duplicated key/group.
+- `.str` methods perform vectorized string operations on Series values.
+- `index=False` prevents the DataFrame index from being written as an extra column in CSV or Excel exports.
+- `usecols` selects input columns; `index_col` selects the column to use as the loaded DataFrame index.
+- `ExcelWriter` writes multiple DataFrames to different worksheets in one workbook.
+- `orient="records"` represents JSON as an array of row objects.
+- Matching DataFrame shapes do not guarantee matching contents; `DataFrame.equals()` checks values, labels and corresponding data types.
+- For a 10% salary increase, multiplying by `1.10` calculates the new total salary; multiplying by `0.10` calculates only the increase amount. Vectorized arithmetic is preferable for straightforward numerical column operations.
+
+### Next Session
+
+- Practise removing missing rows with `dropna()` and descriptive statistics with `describe()`.
+- Complete an end-to-end Pandas dataset-cleaning and analysis exercise, combining inspection, missing-value handling, duplicate removal, string cleanup, transformations, analysis and export.
+- Review the Pandas topics before moving to data visualization.
+
+---
+
 ## Documentation Policy
 
 - Record meaningful learning sessions.

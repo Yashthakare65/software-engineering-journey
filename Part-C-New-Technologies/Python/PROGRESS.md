@@ -109,12 +109,12 @@ Build strong Python programming skills for practical software development, data 
 
 ## In Progress
 
-### 8. Pandas — Fundamentals (In Progress)
+### 8. Pandas — Data Manipulation and Analysis (In Progress)
 
 - [x] Pandas purpose and import convention (`import pandas as pd`)
 - [x] Series and DataFrame fundamentals
 - [x] Creating Series and DataFrames from Python data
-- [x] Understanding default row indexes, custom row labels and column labels
+- [x] Default row indexes, custom row labels and column labels
 - [x] Inspecting DataFrames with `head()`, `tail()`, `shape`, `columns`, `index`, `dtypes` and `info()`
 - [x] Selecting one or multiple columns; understanding Series vs DataFrame results
 - [x] Label-based and positional selection with `loc[]` and `iloc[]`
@@ -122,7 +122,7 @@ Build strong Python programming skills for practical software development, data 
 - [x] Combining filters with `&` and `|`, and membership filtering with `isin()` and `~`
 - [x] Adding, updating and deleting DataFrame columns
 - [x] Conditional cell updates using `loc[]`
-- [x] Sorting with `sort_values()`, including multiple sort columns
+- [x] Sorting with `sort_values()`, including multiple sort columns and sort directions
 - [x] Detecting and counting missing values with `isnull()` and `isnull().sum()`
 - [x] Filling missing numerical and categorical values with `fillna()`
 - [x] Grouping records with `groupby()` and aggregating with `mean()`, `max()`, `count()` and `agg()`
@@ -133,12 +133,21 @@ Build strong Python programming skills for practical software development, data 
 - [x] Mapping Series values with `map()` and a dictionary
 - [x] Applying a custom function to Series values with `apply()`
 - [x] Creating group-level features aligned to original rows with `groupby().transform()`
+- [x] Combining DataFrames with `concat()`, `merge()` and `join()`
+- [x] Detecting and removing duplicates with `duplicated()` and `drop_duplicates()`
+- [x] Cleaning and searching text with `.str` operations such as `strip()`, `title()`, `lower()`, `contains()` and `startswith()`
+- [x] Reading and writing CSV files with `read_csv()` and `to_csv()`
+- [x] Loading selected CSV columns with `usecols` and setting an index with `index_col`
+- [x] Reading and writing Excel files with `read_excel()` and `to_excel()`
+- [x] Writing and reading multiple Excel worksheets with `ExcelWriter` and `sheet_name`
+- [x] Reading and writing JSON records with `read_json()` and `to_json()`
 - [ ] Practise removing rows with `dropna()`
 - [ ] Practise descriptive statistics with `describe()`
+- [ ] Complete an end-to-end dataset cleaning and analysis exercise
 
 ## Upcoming Learning
 
-- Complete Pandas: combining DataFrames (`concat()`, `merge()` and `join()`), duplicate handling, string operations, CSV/Excel/JSON input and output, and practical dataset cleaning and analysis
+- Complete Pandas: practise `dropna()` and `describe()`, then complete a practical dataset-cleaning and analysis exercise
 - Data Analysis and Visualization
 - Statistics for Machine Learning
 - Scikit-learn
