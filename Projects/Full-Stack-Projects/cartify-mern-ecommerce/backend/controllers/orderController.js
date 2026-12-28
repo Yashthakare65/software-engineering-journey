@@ -73,7 +73,17 @@ const createOrder = async (req, res) => {
     }
 
     // Fetch payment details from Razorpay
-    const payment = await razorpayInstance.payments.fetch(paymentId);
+    let payment;
+
+    try {
+      payment = await razorpayInstance.payments.fetch(paymentId);
+    } catch (paymentError) {
+      console.error("Razorpay payment lookup failed:", paymentError);
+
+      return res.status(400).json({
+        message: "Invalid or unavailable payment",
+      });
+    }
 
     // Verify Razorpay payment
     if (
@@ -84,6 +94,15 @@ const createOrder = async (req, res) => {
     ) {
       return res.status(400).json({
         message: "Payment verification failed",
+      });
+    }
+
+    // Prevent duplicate orders for the same payment
+    const existingOrder = await Order.findOne({ paymentId });
+
+    if (existingOrder) {
+      return res.status(409).json({
+        message: "This payment has already been used",
       });
     }
 
@@ -137,6 +156,12 @@ Cartify Team`;
       order,
     });
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "This payment has already been used",
+      });
+    }
+
     res.status(500).json({
       message: "Error creating order",
       error: error.message,
