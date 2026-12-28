@@ -31,20 +31,13 @@ const Checkout = () => {
         body: JSON.stringify({ amount: totalPrice }),
       });
       const orderData = await orderRes.json();
-
       if (!orderRes.ok) {
-        //Razorpay second option to Bypass the Payment and Place Order
-        const fallback = window.confirm(
-          "Razorpay keys unconfigured on backend. Use Student Bypass Mode to place test order?",
-        );
-        if (fallback) {
-          return bypassPayment();
-        } else {
-          return alert("Payment failed to initialize");
-        }
+        const errorData = await orderRes.json();
+        alert(errorData.message || "Payment initialization failed");
+        return;
       }
       const options = {
-        key: "yash_test_dummykey798745", //Student dummy fallback key
+        key: orderData.keyId,
         amount: orderData.amount,
         currency: orderData.currency,
         name: "Cartify",
@@ -93,36 +86,27 @@ const Checkout = () => {
         theme: {
           color: "#f97316",
         },
+        modal: {
+          ondismiss: function () {
+            alert(
+              "Payment cancelled. Your cart and shipping details are saved. You can try again.",
+            );
+          },
+        },
       };
       const rzp1 = new window.Razorpay(options);
+
+      rzp1.on("payment.failed", function (response) {
+        console.error("Payment failed:", response.error);
+
+        alert(
+          response.error.description || "Payment failed. Please try again.",
+        );
+      });
+
       rzp1.open();
     } catch (error) {
       console.error(error);
-    }
-  };
-
-  const bypassPayment = async () => {
-    const orderItems = cartItems.map((item) => ({
-      productId: item._id,
-      qty: item.qty,
-      price: item.price,
-    }));
-    const saveOrderRes = await fetch("/api/orders", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${user.token}`,
-      },
-      body: JSON.stringify({
-        items: orderItems,
-        totalAmount: totalPrice,
-        address,
-        paymentId: "bypass_txn_" + Date.now(),
-      }),
-    });
-    if (saveOrderRes.ok) {
-      dispatch(clearCart());
-      navigate("/ordersuccess");
     }
   };
 
