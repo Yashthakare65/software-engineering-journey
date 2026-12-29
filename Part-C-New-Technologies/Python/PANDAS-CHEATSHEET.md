@@ -88,6 +88,16 @@ df.info()        # Structure, data types and non-null counts
 df.describe()    # Descriptive statistics for numeric columns by default
 ```
 
+```python
+# Include numerical and categorical column summaries
+df.describe(include="all")
+
+# Summarize one specific column
+df["Marks"].describe()
+```
+
+For numerical columns, `describe()` includes count, mean, standard deviation, minimum, quartiles and maximum. For categorical columns, `include="all"` can show count, unique values, most frequent value (`top`) and its frequency (`freq`).
+
 **Remember:** `info()` prints its report and returns `None`. Use `df.info()`, not `print(df.info())`.
 
 ---
@@ -283,6 +293,22 @@ df.dropna(axis=1)         # Drop columns containing missing values
 cleaned_df = df.dropna()  # Keep original df unchanged
 ```
 
+```python
+# Remove rows only when all values in the row are missing
+df.dropna(how="all")
+
+# Check only the specified column for missing values
+df.dropna(subset=["Marks"])
+
+# Remove rows missing either required field
+df.dropna(subset=["Comment", "Label"])
+```
+
+- `how="any"` is the default: drop a row if any checked value is missing.
+- `how="all"`: drop a row only if all checked values are missing.
+- `subset=[...]`: restrict the missing-value check to selected columns.
+- Use `subset` when only certain fields are essential for the analysis. For example, marks analysis may require `Marks` but not `City`.
+
 ### Fill missing values
 
 ```python
@@ -308,6 +334,19 @@ df.groupby("City").size()           # Number of rows per city
 
 df.groupby("City")["Marks"].agg(["mean", "max", "min", "count"])
 ```
+
+```python
+# Include rows where the grouping column is missing
+df.groupby("Platform", dropna=False)["Comment"].count()
+```
+
+By default, `groupby()` excludes rows whose group key is missing (`NaN`). Use `dropna=False` to include a missing-value group in the result.
+
+Remember:
+
+- `groupby("Column")["Value"].count()` counts non-missing values in the selected Series for each group.
+- `groupby("Column").size()` counts rows in each group, including rows where other columns contain missing values.
+- `dropna=False` controls whether missing group keys are included.
 
 ### Common aggregations
 
@@ -643,6 +682,26 @@ customers.drop_duplicates(
 
 **Important data-quality note:** If an identifier such as `CustomerID` is meant to be unique, check duplicates using that key. However, do not automatically delete conflicting records without investigation. They may contain updated or inconsistent information that needs reconciliation.
 
+**Cleaning order matters:** If records should be considered duplicates after text normalization, normalize the comparison fields before calling `duplicated()` or `drop_duplicates()`. For example, `"  You are stupid! "` and `"You are stupid!"` are different strings before trimming whitespace, but become identical after `.str.strip()`. Case normalization can reveal additional matches too. Decide which fields define a duplicate for the dataset; do not remove records automatically when repeated observations may be legitimate.
+
+Example:
+
+```python
+# Normalize fields used to identify duplicate comments
+comments["Comment"] = (
+    comments["Comment"].str.strip().str.lower()
+)
+comments["Label"] = comments["Label"].str.strip().str.lower()
+
+# Then detect and remove duplicates using the chosen key fields
+comments.duplicated(subset=["Comment", "Label"]).sum()
+
+comments = comments.drop_duplicates(
+    subset=["Comment", "Label"],
+    keep="first"
+)
+```
+
 ---
 
 ## 16. String Operations with .str
@@ -896,12 +955,70 @@ Matching shapes alone do not guarantee identical data.
 
 ---
 
-## 19. Remaining Pandas Topics
+## 19. Pandas Foundation Status
 
-Not covered yet — add notes as these topics are learned:
+Core Pandas foundation completed:
 
-- Practical removal of missing rows with `dropna()`.
-- Descriptive statistics with `describe()`.
-- End-to-end dataset cleaning and analysis exercise.
+- Series and DataFrames.
+- Inspection, indexing, selection and filtering.
+- Updating, sorting and index management.
+- Missing-value detection, filling and row removal.
+- Grouping, aggregation and transformations.
+- Combining DataFrames.
+- Duplicate detection and removal.
+- String operations and text normalization.
+- CSV, Excel and JSON file handling.
+- Practical dataset cleaning, analysis and export.
+
+Continue adding advanced Pandas topics to this reference when they are studied.
+
+---
+
+## 20 — Practical Dataset Cleaning Workflow
+
+```python
+import pandas as pd
+
+# 1. Load the dataset
+df = pd.read_csv("comments.csv")
+
+# 2. Inspect its structure and quality
+print(df.shape)
+print(df.dtypes)
+print(df.isnull().sum())
+print(df.describe(include="all"))
+
+# 3. Remove records missing essential fields
+df = df.dropna(subset=["Comment", "Label"])
+
+# 4. Normalize text before checking text-based duplicates
+df["Comment"] = df["Comment"].str.strip().str.lower()
+df["Label"] = df["Label"].str.strip().str.lower()
+df["Platform"] = df["Platform"].str.strip().str.lower()
+
+# 5. Remove duplicates using the selected duplicate definition
+df = df.drop_duplicates(
+    subset=["Comment", "Label"],
+    keep="first"
+)
+
+# 6. Analyse label and platform distributions
+print(df.groupby("Label")["Comment"].count())
+print(df.groupby("Platform", dropna=False)["Comment"].count())
+
+# 7. Export the cleaned dataset
+df.to_csv("cleaned_comments.csv", index=False)
+```
+
+**Workflow reminders:**
+
+1. Inspect the data before modifying it.
+2. Decide which columns are essential and handle missing values accordingly.
+3. Normalize fields used for duplicate comparison before duplicate detection when normalization affects equality.
+4. Choose duplicate keys based on the meaning of the dataset; repeated comments are not automatically invalid observations.
+5. Analyse the cleaned data and verify the results.
+6. Export the result without an unintended index column.
+
+This is a general workflow, not a universal recipe. The cleaning sequence and duplicate policy should be chosen according to the dataset and ML task.
 
 ---
