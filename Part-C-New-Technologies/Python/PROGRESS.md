@@ -36,9 +36,9 @@ Build strong Python programming skills for practical software development, data 
 - [x] Return values
 - [x] Local and global scope
 - [x] Default and keyword arguments
-- [x] \*args and \*\*kwargs
+- [x] `*args` and `**kwargs`
 - [x] Lambda functions
-- [x] map() and filter()
+- [x] `map()` and `filter()`
 
 ### 4. Python Object-Oriented Programming
 
@@ -107,49 +107,64 @@ Build strong Python programming skills for practical software development, data 
 - [x] Boolean masking and filtering
 - [x] Conditional operations using `np.where()`
 
-## In Progress
-
-### 8. Pandas — Data Manipulation and Analysis (In Progress)
+### 8. Pandas — Data Manipulation and Analysis (Completed)
 
 - [x] Pandas purpose and import convention (`import pandas as pd`)
-- [x] Series and DataFrame fundamentals
-- [x] Creating Series and DataFrames from Python data
+- [x] Series and DataFrame fundamentals; creating them from Python data
 - [x] Default row indexes, custom row labels and column labels
-- [x] Inspecting DataFrames with `head()`, `tail()`, `shape`, `columns`, `index`, `dtypes` and `info()`
-- [x] Selecting one or multiple columns; understanding Series vs DataFrame results
+- [x] Inspecting DataFrames with `head()`, `tail()`, `shape`, `columns`, `index`, `dtypes`, `info()` and `describe()`
+- [x] Selecting columns, rows and cells; understanding Series vs DataFrame results
 - [x] Label-based and positional selection with `loc[]` and `iloc[]`
-- [x] Boolean filtering using comparison conditions
-- [x] Combining filters with `&` and `|`, and membership filtering with `isin()` and `~`
-- [x] Adding, updating and deleting DataFrame columns
-- [x] Conditional cell updates using `loc[]`
-- [x] Sorting with `sort_values()`, including multiple sort columns and sort directions
-- [x] Detecting and counting missing values with `isnull()` and `isnull().sum()`
+- [x] Boolean filtering, combined conditions (`&`, `|`, `~`) and membership filtering with `isin()`
+- [x] Adding, updating and deleting columns; conditional updates with `loc[]`
+- [x] Sorting with `sort_values()`, including multiple columns and sort directions
+- [x] Detecting and counting missing values with `isnull()` / `isnull().sum()`
+- [x] Removing rows with `dropna()`, including `how="all"` and `subset=[...]`
 - [x] Filling missing numerical and categorical values with `fillna()`
-- [x] Grouping records with `groupby()` and aggregating with `mean()`, `max()`, `count()` and `agg()`
-- [x] Counting rows in groups with `groupby().size()`
-- [x] Setting a column as the index with `set_index()`
-- [x] Restoring the index with `reset_index()`
+- [x] Descriptive statistics with `describe()` and `describe(include="all")`
+- [x] Grouping with `groupby()` and aggregation using `mean()`, `max()`, `min()`, `count()` and `agg()`
+- [x] Counting group rows with `size()` and comparing it with non-missing-value counts from `count()`
+- [x] Including missing group keys with `groupby(..., dropna=False)`
+- [x] Setting and restoring indexes with `set_index()` and `reset_index()`
 - [x] Renaming columns and index labels with `rename()`
 - [x] Mapping Series values with `map()` and a dictionary
-- [x] Applying a custom function to Series values with `apply()`
+- [x] Applying custom functions with `apply()`
 - [x] Creating group-level features aligned to original rows with `groupby().transform()`
 - [x] Combining DataFrames with `concat()`, `merge()` and `join()`
 - [x] Detecting and removing duplicates with `duplicated()` and `drop_duplicates()`
 - [x] Cleaning and searching text with `.str` operations such as `strip()`, `title()`, `lower()`, `contains()` and `startswith()`
+- [x] Understanding why normalization should happen before duplicate detection when normalized text defines equality
 - [x] Reading and writing CSV files with `read_csv()` and `to_csv()`
 - [x] Loading selected CSV columns with `usecols` and setting an index with `index_col`
 - [x] Reading and writing Excel files with `read_excel()` and `to_excel()`
 - [x] Writing and reading multiple Excel worksheets with `ExcelWriter` and `sheet_name`
 - [x] Reading and writing JSON records with `read_json()` and `to_json()`
-- [ ] Practise removing rows with `dropna()`
-- [ ] Practise descriptive statistics with `describe()`
-- [ ] Complete an end-to-end dataset cleaning and analysis exercise
+- [x] End-to-end dataset cleaning, grouping, analysis and CSV export
+
+### 9. Matplotlib — Data Visualization (In Progress)
+
+- [x] Installing Matplotlib and importing `matplotlib.pyplot` as `plt`
+- [x] Understanding Figure and Axes objects
+- [x] Creating Figure/Axes objects with `plt.subplots()`
+- [x] Setting Figure dimensions with `figsize` (inches) and understanding its relationship with DPI
+- [x] Creating line plots with `ax.plot()`
+- [x] Customizing line plots with color, linestyle, linewidth, markers, marker size and labels
+- [x] Adding titles, axis labels, grid lines and legends
+- [x] Understanding `tight_layout()` and `show()`
+- [x] Creating scatter plots with `ax.scatter()`
+- [x] Customizing scatter markers with `s`, `color`, `marker`, `alpha`, `edgecolors` and `linewidths`
+- [x] Understanding the difference between `markersize` (points) and scatter `s` (points squared)
+- [x] Interpreting positive relationships and identifying local deviations in a scatter plot
+- [ ] Vertical and horizontal bar charts with `bar()` and `barh()`
+- [ ] Histograms and bin selection
+- [ ] Box plots and distribution comparison
+- [ ] Further chart customization and multiple Axes
 
 ## Upcoming Learning
 
-- Complete Pandas: practise `dropna()` and `describe()`, then complete a practical dataset-cleaning and analysis exercise
-- Data Analysis and Visualization
-- Statistics for Machine Learning
+- Continue Matplotlib: bar charts, histograms, box plots and additional chart customization
+- Seaborn and statistical visualization
+- Exploratory Data Analysis (EDA) and statistics for Machine Learning
 - Scikit-learn
 - Machine Learning Algorithms
 - NLP

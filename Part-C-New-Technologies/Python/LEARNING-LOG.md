@@ -458,6 +458,96 @@ Build a practical Python OOP project combining the concepts learned so far.
 
 ---
 
+# 2026-12-29 — Pandas Foundation Completion and Matplotlib Introduction
+
+## Pandas — Foundation Completion
+
+### Topics Completed
+
+- Practised removing missing records with `dropna()`.
+- Compared `dropna(how="all")` with `dropna(subset=[...])`:
+  - `how="all"` removes rows only when all values in the row are missing.
+  - `subset=[...]` limits the missing-value check to the specified essential columns.
+- Used `describe()` for numerical descriptive statistics, including count, mean, standard deviation, minimum, quartiles and maximum.
+- Used `describe(include="all")` to include categorical summaries such as count, unique values, most frequent value (`top`) and its frequency (`freq`).
+- Compared `groupby().count()` and `groupby().size()`:
+  - `count()` counts non-missing values in the selected column.
+  - `size()` counts rows in each group.
+- Used `groupby(..., dropna=False)` to retain missing values as a group instead of excluding them from the grouped result.
+
+### Practical Work — Toxic Comment Dataset Cleaning
+
+Completed an end-to-end cleaning and analysis exercise using a dataset with `CommentID`, `Comment`, `Label` and `Platform` fields.
+
+1. Inspected the dataset shape, data types, missing-value counts and descriptive summaries.
+2. Removed records missing essential `Comment` or `Label` values using `dropna(subset=["Comment", "Label"])`.
+3. Normalized the `Comment` and `Label` text using whitespace trimming and lowercase conversion before duplicate detection.
+4. Normalized `Platform` text while preserving missing platform values.
+5. Removed duplicate comment/label combinations using `drop_duplicates(subset=["Comment", "Label"], keep="first")`.
+6. Analysed the label and platform distributions, including the missing platform group with `dropna=False`.
+7. Exported the cleaned dataset to `cleaned_comments.csv` using `index=False`.
+
+### Verified Results
+
+- Label distribution: `non-toxic = 3`, `toxic = 3`.
+- Platform distribution: `reddit = 1`, `youtube = 4`, missing platform = `1`.
+- Confirmed that duplicate detection should happen after normalization when normalized text defines equality.
+
+### Data Quality Reminder
+
+Do not automatically treat every repeated comment as invalid in a real ML dataset. Repeated observations may be legitimate. Choose duplicate keys according to the dataset's meaning, and investigate records before removing them. Avoid removing punctuation, emojis or repeated characters without considering whether they carry useful toxicity signals.
+
+## Matplotlib — Fundamentals and First Visualizations
+
+### Setup and Core Structure
+
+- Installed Matplotlib and imported `matplotlib.pyplot` using `import matplotlib.pyplot as plt`.
+- Learned the difference between a Figure (the complete canvas) and an Axes (the plotting area).
+- Created them with `fig, ax = plt.subplots(figsize=(...))`.
+- Learned that `figsize=(width, height)` is measured in inches; the corresponding pixel dimensions also depend on DPI.
+- Used the object-oriented Axes methods to build and customize plots.
+
+### Line Plots
+
+- Created line plots with `ax.plot(x_values, y_values)` and understood how corresponding X and Y values form points that are connected by lines.
+- Practised `color`, `linestyle`, `linewidth`, `marker`, `markersize`, `markerfacecolor` and `label`.
+- Reviewed common marker styles such as circle (`"o"`), square (`"s"`), triangle (`"^"`), diamond (`"D"`), star (`"*"`) and cross (`"x"`).
+- Added graph titles and axis labels using `set_title()`, `set_xlabel()` and `set_ylabel()`.
+- Added grid lines with `grid()` and controlled transparency using `alpha`.
+- Displayed labels with `legend()`, adjusted spacing with `tight_layout()` and rendered plots with `show()`.
+- Implemented and reviewed a complete weekly study-hours line plot.
+
+### Scatter Plots
+
+- Learned that `ax.scatter(x_values, y_values)` displays individual observations as points instead of connecting them with lines.
+- Practised the scatter parameters `s`, `color`, `marker`, `alpha`, `edgecolors`, `linewidths` and `label`.
+- Clarified the marker-size distinction:
+  - `markersize` in `ax.plot()` is a linear size measured in points.
+  - `s` in `ax.scatter()` is marker area measured in points squared.
+  - For comparable circular markers, `s` is approximately the square of the desired marker size; this is a practical approximation rather than a universal conversion for every marker style.
+- Learned to interpret scatter plots for positive or negative relationships, weak/no obvious linear relationship, clusters and unusual observations.
+- Briefly connected scatter plots with correlation analysis and noted that correlation does not establish causation.
+- Implemented and reviewed a scatter plot comparing study hours with exam marks.
+
+### Scatter Plot Interpretation Exercise
+
+Using the supplied study-hours and exam-marks data, identified an overall positive relationship while noticing that the marks at 4 study hours and 7 study hours were lower than the preceding observations. These were treated as local deviations to investigate, not automatically as statistical outliers.
+
+## Review Notes
+
+- `plt` provides the pyplot interface; `ax` is the Axes object used to configure the actual plot.
+- `label` assigns a name to a plotted series; `legend()` is needed to display it.
+- `alpha=0` is fully transparent and `alpha=1` is fully opaque.
+- `ax.grid(True, axis="y")` can make vertical-bar comparisons easier by showing horizontal reference lines; bar charts will be covered in a later session.
+- Correlation describes association, not causation.
+
+## Next Session
+
+- Continue Matplotlib with vertical and horizontal bar charts (`bar()` and `barh()`).
+- Then cover histograms, box plots and further visualization concepts before moving to Seaborn.
+
+---
+
 ## Documentation Policy
 
 - Record meaningful learning sessions.
