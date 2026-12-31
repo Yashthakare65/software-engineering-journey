@@ -14,6 +14,35 @@ const createOrder = async (req, res) => {
   try {
     const { items, address, paymentId, razorpayOrderId } = req.body;
 
+    // Validate shipping address
+    const requiredAddressFields = [
+      "fullName",
+      "street",
+      "city",
+      "postalCode",
+      "country",
+    ];
+
+    if (
+      !address ||
+      typeof address !== "object" ||
+      requiredAddressFields.some(
+        (field) => typeof address[field] !== "string" || !address[field].trim(),
+      )
+    ) {
+      return res.status(400).json({
+        message: "Invalid shipping address",
+      });
+    }
+
+    const sanitizedAddress = {
+      fullName: address.fullName.trim(),
+      street: address.street.trim(),
+      city: address.city.trim(),
+      postalCode: address.postalCode.trim(),
+      country: address.country.trim(),
+    };
+
     // Validate cart items
     if (!Array.isArray(items) || items.length === 0) {
       return res.status(400).json({
@@ -124,7 +153,7 @@ const createOrder = async (req, res) => {
       user: req.user._id,
       items: trustedItems,
       totalAmount,
-      address,
+      address: sanitizedAddress,
       paymentId,
     });
 
@@ -162,9 +191,17 @@ Cartify Team`;
       });
     }
 
-    res.status(500).json({
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Invalid order details",
+        error: error.message,
+      });
+    }
+
+    console.error("Order creation failed:", error);
+
+    return res.status(500).json({
       message: "Error creating order",
-      error: error.message,
     });
   }
 };
