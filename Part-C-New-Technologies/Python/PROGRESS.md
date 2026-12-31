@@ -155,14 +155,22 @@ Build strong Python programming skills for practical software development, data 
 - [x] Customizing scatter markers with `s`, `color`, `marker`, `alpha`, `edgecolors` and `linewidths`
 - [x] Understanding the difference between `markersize` (points) and scatter `s` (points squared)
 - [x] Interpreting positive relationships and identifying local deviations in a scatter plot
-- [ ] Vertical and horizontal bar charts with `bar()` and `barh()`
-- [ ] Histograms and bin selection
-- [ ] Box plots and distribution comparison
-- [ ] Further chart customization and multiple Axes
+- [x] Creating vertical bar charts with `ax.bar()`
+- [x] Creating horizontal bar charts with `ax.barh()`
+- [x] Customizing bars with `color`, `width` / `height`, `edgecolor`, `linewidth`, `alpha` and `label`
+- [x] Choosing grid direction for vertical and horizontal bar charts with `axis="x"` and `axis="y"`
+- [x] Understanding histograms with `ax.hist()` and selecting the number of bins
+- [x] Interpreting bin intervals, bin edges, frequency counts and total frequency
+- [x] Understanding `density`, `range` and the values returned by `ax.hist()` (`counts`, `bin_edges`, `patches`)
+- [x] Creating box plots with `ax.boxplot()`
+- [x] Understanding Q1, median (Q2), Q3, IQR, fences, whiskers and potential outliers
+- [x] Customizing box plots with `patch_artist`, `boxprops`, `showmeans`, `showfliers`, `whis` and `widths`
+- [ ] Comparing multiple box plots and interpreting differences between groups
+- [ ] Further chart customization, annotations and multiple Axes
 
 ## Upcoming Learning
 
-- Continue Matplotlib: bar charts, histograms, box plots and additional chart customization
+- Continue Matplotlib: compare multiple box plots, practise further chart customization and work with multiple Axes
 - Seaborn and statistical visualization
 - Exploratory Data Analysis (EDA) and statistics for Machine Learning
 - Scikit-learn
