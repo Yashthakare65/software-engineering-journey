@@ -458,6 +458,204 @@ Build a practical Python OOP project combining the concepts learned so far.
 
 ---
 
+# 2026-12-29 — Pandas Foundation Completion and Matplotlib Introduction
+
+## Pandas — Foundation Completion
+
+### Topics Completed
+
+- Practised removing missing records with `dropna()`.
+- Compared `dropna(how="all")` with `dropna(subset=[...])`:
+  - `how="all"` removes rows only when all values in the row are missing.
+  - `subset=[...]` limits the missing-value check to the specified essential columns.
+- Used `describe()` for numerical descriptive statistics, including count, mean, standard deviation, minimum, quartiles and maximum.
+- Used `describe(include="all")` to include categorical summaries such as count, unique values, most frequent value (`top`) and its frequency (`freq`).
+- Compared `groupby().count()` and `groupby().size()`:
+  - `count()` counts non-missing values in the selected column.
+  - `size()` counts rows in each group.
+- Used `groupby(..., dropna=False)` to retain missing values as a group instead of excluding them from the grouped result.
+
+### Practical Work — Toxic Comment Dataset Cleaning
+
+Completed an end-to-end cleaning and analysis exercise using a dataset with `CommentID`, `Comment`, `Label` and `Platform` fields.
+
+1. Inspected the dataset shape, data types, missing-value counts and descriptive summaries.
+2. Removed records missing essential `Comment` or `Label` values using `dropna(subset=["Comment", "Label"])`.
+3. Normalized the `Comment` and `Label` text using whitespace trimming and lowercase conversion before duplicate detection.
+4. Normalized `Platform` text while preserving missing platform values.
+5. Removed duplicate comment/label combinations using `drop_duplicates(subset=["Comment", "Label"], keep="first")`.
+6. Analysed the label and platform distributions, including the missing platform group with `dropna=False`.
+7. Exported the cleaned dataset to `cleaned_comments.csv` using `index=False`.
+
+### Verified Results
+
+- Label distribution: `non-toxic = 3`, `toxic = 3`.
+- Platform distribution: `reddit = 1`, `youtube = 4`, missing platform = `1`.
+- Confirmed that duplicate detection should happen after normalization when normalized text defines equality.
+
+### Data Quality Reminder
+
+Do not automatically treat every repeated comment as invalid in a real ML dataset. Repeated observations may be legitimate. Choose duplicate keys according to the dataset's meaning, and investigate records before removing them. Avoid removing punctuation, emojis or repeated characters without considering whether they carry useful toxicity signals.
+
+## Matplotlib — Fundamentals and First Visualizations
+
+### Setup and Core Structure
+
+- Installed Matplotlib and imported `matplotlib.pyplot` using `import matplotlib.pyplot as plt`.
+- Learned the difference between a Figure (the complete canvas) and an Axes (the plotting area).
+- Created them with `fig, ax = plt.subplots(figsize=(...))`.
+- Learned that `figsize=(width, height)` is measured in inches; the corresponding pixel dimensions also depend on DPI.
+- Used the object-oriented Axes methods to build and customize plots.
+
+### Line Plots
+
+- Created line plots with `ax.plot(x_values, y_values)` and understood how corresponding X and Y values form points that are connected by lines.
+- Practised `color`, `linestyle`, `linewidth`, `marker`, `markersize`, `markerfacecolor` and `label`.
+- Reviewed common marker styles such as circle (`"o"`), square (`"s"`), triangle (`"^"`), diamond (`"D"`), star (`"*"`) and cross (`"x"`).
+- Added graph titles and axis labels using `set_title()`, `set_xlabel()` and `set_ylabel()`.
+- Added grid lines with `grid()` and controlled transparency using `alpha`.
+- Displayed labels with `legend()`, adjusted spacing with `tight_layout()` and rendered plots with `show()`.
+- Implemented and reviewed a complete weekly study-hours line plot.
+
+### Scatter Plots
+
+- Learned that `ax.scatter(x_values, y_values)` displays individual observations as points instead of connecting them with lines.
+- Practised the scatter parameters `s`, `color`, `marker`, `alpha`, `edgecolors`, `linewidths` and `label`.
+- Clarified the marker-size distinction:
+  - `markersize` in `ax.plot()` is a linear size measured in points.
+  - `s` in `ax.scatter()` is marker area measured in points squared.
+  - For comparable circular markers, `s` is approximately the square of the desired marker size; this is a practical approximation rather than a universal conversion for every marker style.
+- Learned to interpret scatter plots for positive or negative relationships, weak/no obvious linear relationship, clusters and unusual observations.
+- Briefly connected scatter plots with correlation analysis and noted that correlation does not establish causation.
+- Implemented and reviewed a scatter plot comparing study hours with exam marks.
+
+### Scatter Plot Interpretation Exercise
+
+Using the supplied study-hours and exam-marks data, identified an overall positive relationship while noticing that the marks at 4 study hours and 7 study hours were lower than the preceding observations. These were treated as local deviations to investigate, not automatically as statistical outliers.
+
+## Review Notes
+
+- `plt` provides the pyplot interface; `ax` is the Axes object used to configure the actual plot.
+- `label` assigns a name to a plotted series; `legend()` is needed to display it.
+- `alpha=0` is fully transparent and `alpha=1` is fully opaque.
+- `ax.grid(True, axis="y")` can make vertical-bar comparisons easier by showing horizontal reference lines; bar charts will be covered in a later session.
+- Correlation describes association, not causation.
+
+## Next Session
+
+- Continue Matplotlib with vertical and horizontal bar charts (`bar()` and `barh()`).
+- Then cover histograms, box plots and further visualization concepts before moving to Seaborn.
+
+---
+
+# 2026-12-31 — Matplotlib: Bar Charts, Histograms and Box Plots
+
+## Work Completed
+
+### Vertical and Horizontal Bar Charts
+
+- Learned that bar charts compare numerical values across distinct categories.
+- Created vertical bar charts using `ax.bar(categories, values)`.
+- Created horizontal bar charts using `ax.barh(categories, values)`.
+- Practised the parameters `color`, `width`, `height`, `edgecolor`, `linewidth`, `alpha` and `label`.
+- Clarified the difference between numerical size and bar thickness:
+  - For `ax.bar()`, `height` represents the numerical value and `width` controls bar thickness.
+  - For `ax.barh()`, `width` represents the numerical value and `height` controls bar thickness.
+- Used `ax.grid(True, axis="y")` for horizontal reference lines in vertical bar charts and `axis="x"` for vertical reference lines in horizontal bar charts.
+- Used `ax.set_axisbelow(True)` to keep grid lines behind the bars.
+
+### Bar Chart Practical — Programming Language Counts
+
+Used the categories `Python`, `Java`, `JavaScript`, `C++` and `C`, with student counts `[45, 30, 55, 20, 25]`.
+
+- Implemented and reviewed both vertical and horizontal bar charts.
+- Identified JavaScript as the highest category (55 students) and C++ as the lowest (20 students).
+- Calculated that JavaScript had 25 more students than Java.
+- Calculated the total represented count as 175.
+
+### Histograms
+
+- Learned that a histogram groups numerical observations into intervals called bins and displays the frequency in each interval.
+- Created histograms using `ax.hist(data, bins=...)`.
+- Studied `bins`, `color`, `edgecolor`, `alpha`, `density`, `range` and `label`.
+- Distinguished raw frequency (`density=False`, the default) from probability density (`density=True`); for a density histogram, the total bar area is approximately 1, not the sum of bar heights.
+- Learned that increasing the bin count creates narrower intervals and usually reveals more detail, while the underlying observations remain unchanged.
+- Learned that `ax.hist()` returns `counts`, `bin_edges` and `patches`, which can be used to inspect the numerical histogram rather than estimating values from the picture.
+- Practised reading a histogram by identifying the variable, axis meaning, bin intervals, bar frequencies, highest/lowest bins and total frequency.
+
+### Histogram Practical — Student Marks Distribution
+
+Used 20 marks:
+
+```python
+marks = [
+    35, 42, 45, 48, 51,
+    55, 58, 62, 65, 67,
+    70, 72, 74, 76, 78,
+    81, 84, 87, 90, 95
+]
+```
+
+With `bins=7`, the observed frequency counts were `[2, 3, 2, 3, 4, 3, 3]`, adding up to 20 observations. The approximate bin edges were 35, 43.57, 52.14, 60.71, 69.29, 77.86, 86.43 and 95.
+
+- Identified the fifth bin (approximately 69.29–77.86) as the bin with the highest frequency (4).
+- Identified the first and third bins as the lowest-frequency bins (2 observations each).
+- Clarified that X-axis tick labels are not necessarily the actual bin boundaries.
+- Clarified that the total frequency equals the number of observations when using the default count-based histogram over the full data range.
+- Discussed why a histogram should not be called normal merely because some bins have equal heights; distribution shape must be assessed as a whole.
+
+### Box Plots
+
+- Learned that a box plot (box-and-whisker plot) summarizes numerical data using quartiles, a median, whiskers and potential outliers.
+- Studied Q1 (25th percentile), median/Q2 (50th percentile), Q3 (75th percentile) and the middle 50% represented by the box.
+- Learned the interquartile range formula: `IQR = Q3 - Q1`.
+- Learned the 1.5 × IQR fences:
+  - Lower fence = `Q1 - 1.5 * IQR`
+  - Upper fence = `Q3 + 1.5 * IQR`
+- Clarified that fences are cutoff values, while whisker endpoints are the most extreme actual observations within the fences. Potential outliers are displayed beyond the whiskers; they should be investigated, not automatically deleted.
+- Created box plots using `ax.boxplot()` and studied `patch_artist`, `boxprops`, `showmeans`, `showfliers`, `whis` and `widths`.
+- Clarified that `showfliers=False` hides outlier markers in the visualization but does not remove observations from the original dataset.
+- Compared mean and median and discussed how an extreme high observation can pull the mean upward.
+
+### Box Plot Practical — Student Marks
+
+Used the dataset:
+
+```python
+marks = [40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 150]
+```
+
+Using NumPy's default percentile calculation for this example:
+
+- Q1 = 55
+- Median = 70
+- Q3 = 85
+- IQR = 30
+- Lower fence = 10
+- Upper fence = 130
+- Lower whisker endpoint = 40
+- Upper whisker endpoint = 95
+- Potential outlier = 150
+- Mean = approximately 73.85, which is above the median.
+
+## Review Notes
+
+- A bar chart compares distinct categories; a histogram shows the distribution of numerical observations grouped into bins.
+- In vertical bar charts, numerical values are represented by bar height; in horizontal bar charts, numerical values are represented by bar width.
+- For a histogram, inspect `counts` and `bin_edges` when exact frequency and interval boundaries matter.
+- A histogram's total frequency is not calculated by summing the bar heights when using `density=True`; density bars are normalized by area.
+- Box plot fences are not the same as whisker endpoints.
+- A point flagged by the 1.5 × IQR rule is a potential outlier, not automatically a bad record.
+- `ax.set_title(...)` must be called as a method; do not overwrite `ax.set_title` with a string.
+
+## Next Session
+
+- Compare multiple box plots to understand differences between groups.
+- Continue with additional Matplotlib customization and multiple Axes.
+- Then move to Seaborn and statistical visualization.
+
+---
+
 ## Documentation Policy
 
 - Record meaningful learning sessions.

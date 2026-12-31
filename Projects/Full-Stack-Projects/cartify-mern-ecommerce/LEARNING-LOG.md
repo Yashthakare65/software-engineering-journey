@@ -978,3 +978,80 @@
 - Improve application security, validation and error handling.
 - Improve frontend UI and responsiveness.
 - Continue production optimization and maintenance.
+
+---
+
+## 2026-12-28 — Cartify: Razorpay Integration and Payment Security Testing
+
+**Project:** Cartify — MERN E-commerce
+
+### Work Completed
+
+1. Completed Razorpay account onboarding and configured Test Mode credentials in the backend environment.
+2. Integrated and tested the Razorpay checkout workflow.
+3. Removed Student Bypass Mode from the checkout workflow.
+4. Added JWT authentication protection to payment order creation and payment verification routes.
+5. Implemented server-side cart validation:
+   - Validated product IDs.
+   - Validated positive integer quantities.
+   - Retrieved actual product prices from MongoDB.
+   - Calculated payment amounts using trusted database prices.
+6. Strengthened order creation payment verification:
+   - Checked Razorpay order ID.
+   - Checked payment amount.
+   - Checked payment currency.
+   - Checked captured payment status.
+7. Implemented duplicate payment protection:
+   - Checked whether a payment ID had already been used.
+   - Added a unique sparse MongoDB index on `paymentId`.
+   - Handled duplicate database key errors.
+8. Improved invalid payment lookup handling by returning HTTP 400 for invalid or unavailable payment IDs.
+
+### Testing and Verification
+
+- Successfully tested Razorpay Test Mode payment and order creation.
+- Verified that successful orders are saved in MongoDB with correct product prices and total amount.
+- Verified cart clearing after successful order placement.
+- Tested failed payment and confirmed that no order was created and the cart was retained.
+- Tested checkout cancellation and confirmed that no order was created and the cart was retained.
+- Verified that unauthenticated payment and order creation requests return HTTP 401.
+- Tested malformed product IDs and non-existent products.
+- Tested zero, negative and decimal quantities.
+- Tested payment amount tampering and confirmed rejection.
+- Tested duplicate payment submission and confirmed HTTP 409.
+- Verified that invalid payment IDs return HTTP 400.
+- Tested payment ID and Razorpay order ID mismatch and confirmed rejection.
+- Tested currency validation and confirmed rejection.
+
+### Concepts Learned
+
+**Payment Security**
+
+- Why frontend-submitted prices must not be trusted.
+- Calculating payment amounts using database product prices.
+- Converting rupees into paise for Razorpay.
+- Validating payment amount, currency, order ID and captured status.
+- Handling invalid payment lookups.
+- Why authentication is required for payment-related endpoints.
+
+**Database Integrity**
+
+- MongoDB unique indexes.
+- Sparse indexes and their behavior.
+- Preventing duplicate payment usage.
+- Handling MongoDB duplicate key error code `11000`.
+
+**API Testing**
+
+- Testing authenticated and unauthenticated endpoints.
+- Testing invalid request payloads.
+- Testing payment tampering scenarios.
+- Verifying HTTP status codes and database side effects.
+
+### Pending Work
+
+- Test payment status validation.
+- Test invalid and missing shipping address handling.
+- Test duplicate payment submission under concurrent requests.
+- Perform final end-to-end checkout regression testing.
+- Review remaining payment security improvements before merging the feature branch.
