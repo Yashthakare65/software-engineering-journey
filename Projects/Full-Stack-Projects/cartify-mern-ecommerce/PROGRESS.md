@@ -1,6 +1,6 @@
 # Cartify — MERN E-commerce Project
 
-**Status:** Core Backend and Frontend Implemented; Admin Panel Completed; Deployed on Render; Razorpay Test Mode Integrated; Payment Security Testing in Progress
+**Status:** Core Backend and Frontend Implemented; Admin Panel Completed; Deployed on Render; Razorpay Test Mode Integrated; Checkout Security Validation Implemented; Final Regression Testing Pending
 
 ## Completed Work
 
@@ -95,6 +95,14 @@
 - [x] Added duplicate payment protection using a unique sparse MongoDB index on `paymentId`.
 - [x] Added handling for invalid or unavailable Razorpay payment IDs.
 - [x] Tested successful, failed and cancelled Razorpay Test Mode payments.
+- [x] Tested Razorpay payment status validation and confirmed rejection of non-captured payment status conditions.
+- [x] Tested missing shipping address validation.
+- [x] Added explicit validation for required shipping address fields.
+- [x] Rejected empty and whitespace-only shipping address values.
+- [x] Sanitized shipping address fields using `trim()` before saving orders.
+- [x] Returned HTTP 400 for Mongoose order validation errors.
+- [x] Tested concurrent order creation requests using the same payment ID.
+- [x] Verified that only one order was created for concurrent requests using the same payment ID.
 
 ### Analytics
 
@@ -220,6 +228,12 @@
 - [x] Tested invalid Razorpay payment ID handling.
 - [x] Tested Razorpay payment and order ID mismatch.
 - [x] Tested currency validation.
+- [x] Tested payment status rejection handling.
+- [x] Tested missing shipping address fields and verified HTTP 400 responses.
+- [x] Tested whitespace-only shipping address values and verified rejection.
+- [x] Tested valid shipping address sanitization and verified trimmed values in MongoDB.
+- [x] Tested concurrent duplicate-payment requests using PowerShell background jobs.
+- [x] Verified that concurrent requests resulted in only one MongoDB order.
 
 ### Production Deployment — Render
 
@@ -290,10 +304,10 @@
 
 ### Payment Integration — Razorpay
 
-- [x] Test payment order creation API.
-- [x] Test payment verification API.
-- [x] Integrate payment processing with the order creation workflow.
-- [ ] Test the complete payment workflow.
+- [ ] Perform final end-to-end checkout regression testing.
+- [ ] Review payment lifecycle and webhook handling.
+- [ ] Review server-side binding of Razorpay orders to authenticated users.
+- [ ] Review race-safe idempotency and payment/order consistency.
 
 ### Future Backend Improvements
 
@@ -316,11 +330,8 @@
 ## Remaining Development
 
 - [ ] Complete registration OTP verification.
-- [ ] Configure Razorpay credentials and test actual payment processing.
-- [x] Disable Student Bypass Mode in production.
 - [ ] Perform comprehensive production testing.
 - [ ] Improve frontend UI and responsiveness.
-- [ ] Complete backend validation and error-handling improvements.
 - [ ] Perform final security and performance review.
 
 ## Next Step

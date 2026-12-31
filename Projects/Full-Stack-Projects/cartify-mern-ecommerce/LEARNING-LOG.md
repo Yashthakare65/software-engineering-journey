@@ -1055,3 +1055,109 @@
 - Test duplicate payment submission under concurrent requests.
 - Perform final end-to-end checkout regression testing.
 - Review remaining payment security improvements before merging the feature branch.
+
+---
+
+## 2026-12-31 — Cartify: Checkout Security, Address Validation and Concurrent Payment Protection
+
+**Project:** Cartify — MERN E-commerce
+
+### Work Completed
+
+1. Continued checkout security development on the `feature/secure-checkout-validation` branch.
+
+2. Completed payment validation testing:
+   - Tested Razorpay payment status rejection handling.
+   - Verified that an INR payment was rejected when the expected currency condition was temporarily changed during testing.
+   - Restored the original payment validation conditions after testing.
+
+3. Implemented and tested shipping address validation:
+   - Reviewed required address fields in the Order Mongoose schema.
+   - Tested order creation without the shipping address.
+   - Confirmed that Mongoose detected all five missing required address fields.
+   - Improved error handling to return HTTP 400 for Mongoose validation errors instead of HTTP 500.
+   - Added explicit backend validation for the required shipping address fields.
+   - Rejected missing, non-string, empty and whitespace-only address values.
+
+4. Implemented shipping address sanitization:
+   - Created a sanitized address object.
+   - Applied JavaScript `trim()` to `fullName`, `street`, `city`, `postalCode` and `country`.
+   - Saved the sanitized address instead of the original request object.
+   - Verified in MongoDB that leading and trailing spaces were removed.
+
+5. Tested concurrent duplicate-payment protection:
+   - Added a temporary five-second delay after the duplicate-payment lookup to simulate concurrent order creation.
+   - Prepared two identical authenticated order requests using PowerShell.
+   - Used PowerShell `Start-Job` to launch both requests independently.
+   - Observed one HTTP 201 response and one HTTP 409 response.
+   - Verified that only one order document was created in MongoDB for the payment ID.
+   - Removed the temporary delay after testing.
+   - Retained the existing duplicate-payment lookup and unique sparse MongoDB index.
+
+6. Committed and pushed the checkout security implementation:
+   - Branch: `feature/secure-checkout-validation`
+   - Commit: `b590716`
+   - Message: `fix(cartify): strengthen checkout and address validation`
+
+### Testing and Verification
+
+- Missing shipping address was rejected with HTTP 400.
+- Mongoose validation errors were mapped to HTTP 400.
+- Whitespace-only address values were rejected with HTTP 400.
+- Valid address values containing extra spaces were successfully trimmed before MongoDB storage.
+- Concurrent requests using the same payment ID resulted in one successful order creation and one rejected request.
+- MongoDB contained only one order for the tested payment ID.
+- Temporary concurrency-test code was removed after testing.
+
+### Concepts Learned
+
+**Mongoose Validation and API Error Handling**
+
+- Difference between Mongoose `required` validation and explicit request validation.
+- Why whitespace-only strings can pass Mongoose string `required` validation.
+- JavaScript `trim()` and whitespace normalization.
+- Validating object properties using `typeof`.
+- Using JavaScript array `some()` to detect invalid fields.
+- Difference between HTTP 400 Bad Request and HTTP 500 Internal Server Error.
+- Handling Mongoose `ValidationError` through `error.name`.
+
+**Database Integrity and Concurrency**
+
+- Difference between sequential and concurrent API requests.
+- Race conditions during duplicate-payment checks.
+- Why a database-level unique index is necessary in addition to an application-level `findOne()` check.
+- MongoDB unique sparse indexes.
+- Handling duplicate key errors using MongoDB error code `11000`.
+- Understanding how database constraints protect against duplicate records.
+
+**PowerShell API Testing**
+
+- Creating variables and request payloads in PowerShell.
+- Converting PowerShell objects into JSON using `ConvertTo-Json`.
+- Validating JSON using `ConvertFrom-Json`.
+- Creating reusable PowerShell script blocks.
+- Sending HTTP requests using `curl.exe`.
+- Passing JSON request bodies through temporary files.
+- Running concurrent background jobs using `Start-Job`.
+- Waiting for jobs using `Wait-Job`.
+- Collecting responses using `Receive-Job`.
+- Cleaning up background jobs using `Remove-Job`.
+
+### Important Observations
+
+- Mongoose `required: true` alone does not reject whitespace-only strings.
+- Explicit request validation provides clearer HTTP 400 responses for invalid shipping addresses.
+- Sanitizing input before database storage keeps address data clean.
+- Application-level duplicate checks can be affected by race conditions.
+- A unique MongoDB index provides an additional database-level guarantee against duplicate payment IDs.
+- The concurrent test produced one successful response and one conflict, with only one order stored in MongoDB.
+- The temporary synchronization delay was used only for local testing and was removed afterward.
+- Final end-to-end regression testing and the final checkout security review remain pending.
+
+### Pending Work
+
+- Perform final end-to-end checkout regression testing.
+- Review remaining payment lifecycle and webhook handling improvements.
+- Review trusted server-side binding between Razorpay orders and authenticated users.
+- Review race-safe idempotency and payment/order consistency.
+- Complete final security review before merging the feature branch into `main`.
